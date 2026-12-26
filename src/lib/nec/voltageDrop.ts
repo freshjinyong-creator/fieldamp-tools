@@ -167,7 +167,7 @@ export function calculateVoltageDrop(input: VoltageDropInput): VoltageDropResult
     }
     if (input.wireSize === '350') {
       assumptions.push(
-        'Data check flag: 350 kcmil Table 9 XL should be cross-verified against a printed NFPA codebook before production use.',
+        'Data check flag: 350 kcmil Table 9 XL is inferred/interpolated pending printed NFPA NEC Table 9 verification — confirm against a printed codebook before final design.',
       );
     }
   }

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Disclaimer from '../../components/Disclaimer.astro';
 import meta from '../../data/codes/nec-us/meta.json';
+import table4 from '../../data/codes/nec-us/table4-raceways.json';
 import table9 from '../../data/codes/nec-us/table9-ac.json';
 ---
 
@@ -30,6 +31,7 @@ import table9 from '../../data/codes/nec-us/table9-ac.json';
 
     <h2>3. Known Limitations &amp; Constants Flagged for Print Verification</h2>
     <p><strong>Table 9 Status:</strong> {table9.verificationNote}.</p>
+    <p><strong>Table 4 Status:</strong> {table4.verificationNote}.</p>
     <ul>
       {meta.verificationFlags.map((flag) => <li>{flag}</li>)}
     </ul>

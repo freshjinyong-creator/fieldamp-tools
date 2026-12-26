@@ -70,6 +70,7 @@ export interface RacewayGroup {
 }
 
 export interface NecTable4 {
+  verificationNote?: string;
   raceways: Record<RacewayType, RacewayGroup>;
 }
 
@@ -106,6 +107,7 @@ export interface NecTable9 {
     xlSteel: number;
     rCu: AcResistanceMap;
     rAl: AcResistanceMap;
+    verificationFlag?: string;
   }>;
 }
 

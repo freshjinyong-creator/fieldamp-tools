@@ -5,20 +5,37 @@ import Disclaimer from '../../components/Disclaimer.astro';
 
 <BaseLayout
   title="About FieldAmp — Independent Electrical Reference Calculators"
-  description="About FieldAmp, our engineering focus on transparent formulas and local browser execution, and our independence from NFPA."
+  description="Why FieldAmp exists, how its NEC 2023 reference formulas are tested automatically, how flagged constants and updates are handled, and our engineering disclaimer."
   canonicalPath="/about/"
 >
   <article class="prose">
     <h1>About FieldAmp</h1>
     <p>
-      FieldAmp is an independent collection of fast, mobile-first electrical reference calculators built for jobsite estimation and learning. Our tools run 100% locally in your browser with dark-mode defaults, large touch targets, step-by-step formula disclosures, and one-tap result sharing.
+      FieldAmp is an independent set of fast, mobile-first electrical reference calculators built for jobsite estimation and technical study. Every calculator runs 100% locally in your web browser with zero backend data transmission, dark-mode defaults, large touch targets, step-by-step formula disclosures, and shareable URL query links.
     </p>
-    <h2>Scope &amp; Editorial Transparency</h2>
+
+    <h2>Calculation Basis &amp; Automated Testing</h2>
     <p>
-      FieldAmp is not affiliated with, endorsed by, or sponsored by the National Fire Protection Association (NFPA) or Southwire. Reference calculations are provided strictly as estimation aids and are <strong>not reviewed or stamped by a licensed Professional Engineer (PE) or Master Electrician</strong>. Always verify final installations with a licensed electrician, the applicable NEC edition adopted in your jurisdiction, and your local Authority Having Jurisdiction (AHJ).
+      All calculation engines — <a href="/wire-size-calculator/">wire sizing</a>, <a href="/voltage-drop-calculator/">voltage drop</a>, <a href="/conduit-fill-calculator/">conduit fill</a>, and the combined jobsite workflow — are implemented as pure TypeScript modules using structured internal reference parameters based on <strong>NEC 2023 methodology</strong> (Tables 310.16, 310.15(B)(1), 310.15(C)(1), 250.122, and Chapter 9 Tables 1, 4, 5, 8, and 9). Full copyrighted NFPA tables are not redistributed.
     </p>
     <p>
-      Read our <a href="/methodology/">Methodology &amp; Verification Notes</a> for full details on formulas, assumptions, and constants flagged for printed codebook cross-checking.
+      Each build is verified with strict TypeScript typechecking (<code>tsc --noEmit</code>) and automated Vitest unit tests (5 suites, 25 tests) covering conduit area identities (<code>&pi;(ID/2)&sup2;</code>), Annex C max-fill cross-checks (C.1 EMT, C.8 RMC, C.10 PVC Sch 40), Table 8 K-factor vs. DC resistance consistency, and end-to-end EV charger and subpanel scenarios.
+    </p>
+
+    <h2>Corrections, Uncertainty &amp; Update Principles</h2>
+    <p>
+      Where a reference constant is inferred or warrants cross-checking against a printed codebook — including the flagged <code>350 kcmil</code> Table 9 inductive reactance (<code>XL</code>) row and printed Table 4 rounded 40% fill columns — FieldAmp discloses the flag openly on the <a href="/methodology/">Methodology &amp; Verification Notes</a> page and inside live calculator assumptions rather than presenting unverified values as final.
+    </p>
+    <p>
+      Code edition adoption varies by jurisdiction (for example, NEC 2023 vs. 2026). When a rounding discrepancy, table error, or edition change is identified, our policy is to cross-check it against an authoritative printed standard, update the internal parameters and automated tests together, and record the revised cross-check date on <a href="/methodology/">Methodology</a>.
+    </p>
+
+    <h2>Independence &amp; Final Design Responsibility</h2>
+    <p>
+      FieldAmp is not affiliated with, endorsed by, or sponsored by the National Fire Protection Association (NFPA) or Southwire. Reference calculations are provided strictly as estimation aids and are <strong>not reviewed or stamped by a licensed Professional Engineer (PE) or Master Electrician</strong>.
+    </p>
+    <p>
+      Final conductor sizing, ampacity derating, overcurrent protection, conduit fill, and code compliance must always be confirmed by a licensed electrician, the applicable NEC edition adopted in your jurisdiction, and your local Authority Having Jurisdiction (AHJ). See <a href="/methodology/">Methodology &amp; Verification Notes</a> for full assumptions and <a href="/contact/">Contact</a> for current support channel status.
     </p>
   </article>
   <Disclaimer />

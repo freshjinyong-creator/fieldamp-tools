@@ -59,6 +59,24 @@ import Disclaimer from '../../../components/Disclaimer.astro';
       <li><strong>10 a 16 CCC (factor 0.50):</strong> <strong>15.0A</strong> — &iexcl;ya <em>no</em> puede protegerse con breakers de 20A (máximo 15A)!</li>
     </ul>
 
+    <h2>3. Nipple &le;24" (60%) y temperatura ambiente</h2>
+    <p>
+      En un nipple de <strong>24" o menos</strong> (Nota 4, 60%): <code>0.533 &times; 0.60 &divide; 0.0133 = 24.05</code> (<strong>24 cables</strong>). La sección 310.15(C)(1)(a) omite el ajuste por agrupamiento (CCC), pero <strong>mantiene la corrección térmica</strong> (Tabla 310.15(B)(1)). Aplique cada factor por separado antes de revisar terminales (110.14(C)) con 12 AWG Cu 90&deg;C (30A):
+    </p>
+    <ul>
+      <li><strong>Nipple a 36–40&deg;C (factor 0.91):</strong> <code>30A &times; 0.91 = 27.3A</code> (breaker máx. 20A por 240.4(D)).</li>
+      <li><strong>Tramo &gt;24", 7–9 CCC, 36–40&deg;C:</strong> <code>30A &times; 0.91 &times; 0.70 = 19.11A</code> (insuficiente para 20A).</li>
+    </ul>
+
+    <h2>4. Lista de verificación en obra</h2>
+    <ul>
+      <li>Confirmar longitud (&gt;24": 40% + CCC; &le;24": 60% sin CCC, con temperatura).</li>
+      <li>Verificar tubo exacto (EMT, PVC 40 o RMC) y aislamiento THHN/THWN-2.</li>
+      <li>Incluir tierra en llenado físico, excluirla del CCC y revisar neutros activos.</li>
+      <li>Confirmar temperatura ambiente (ático/azotea) y límite de terminales 60&deg;C/75&deg;C.</li>
+    </ul>
+    <p><a href="/wire-size-calculator/">&rarr; Calcular derrateo completo en Wire Size Calculator</a></p>
+
     <h2>Preguntas frecuentes (FAQ)</h2>
     <h3>¿El cable de tierra (verde) cuenta dentro de los 16 cables?</h3>
     <p>

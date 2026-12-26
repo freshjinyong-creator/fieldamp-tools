@@ -19,7 +19,7 @@
     { "size": "4/0", "xlPvcAl": 0.041, "xlSteel": 0.051, "rCu": { "pvc": 0.062, "aluminum": 0.067, "steel": 0.063 }, "rAl": { "pvc": 0.10, "aluminum": 0.11, "steel": 0.10 } },
     { "size": "250", "xlPvcAl": 0.041, "xlSteel": 0.052, "rCu": { "pvc": 0.052, "aluminum": 0.057, "steel": 0.054 }, "rAl": { "pvc": 0.085, "aluminum": 0.090, "steel": 0.086 } },
     { "size": "300", "xlPvcAl": 0.041, "xlSteel": 0.051, "rCu": { "pvc": 0.044, "aluminum": 0.049, "steel": 0.045 }, "rAl": { "pvc": 0.071, "aluminum": 0.076, "steel": 0.072 } },
-    { "size": "350", "xlPvcAl": 0.040, "xlSteel": 0.050, "rCu": { "pvc": 0.038, "aluminum": 0.043, "steel": 0.039 }, "rAl": { "pvc": 0.061, "aluminum": 0.066, "steel": 0.063 } },
+    { "size": "350", "xlPvcAl": 0.040, "xlSteel": 0.050, "rCu": { "pvc": 0.038, "aluminum": 0.043, "steel": 0.039 }, "rAl": { "pvc": 0.061, "aluminum": 0.066, "steel": 0.063 }, "verificationFlag": "XL inferred/interpolated pending printed NFPA NEC Table 9 verification" },
     { "size": "400", "xlPvcAl": 0.040, "xlSteel": 0.049, "rCu": { "pvc": 0.033, "aluminum": 0.038, "steel": 0.035 }, "rAl": { "pvc": 0.054, "aluminum": 0.059, "steel": 0.055 } },
     { "size": "500", "xlPvcAl": 0.039, "xlSteel": 0.048, "rCu": { "pvc": 0.027, "aluminum": 0.032, "steel": 0.029 }, "rAl": { "pvc": 0.043, "aluminum": 0.048, "steel": 0.045 } }
   ]

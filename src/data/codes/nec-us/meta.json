@@ -5,9 +5,9 @@
   "disclaimer": "For reference and planning estimates only. Always verify final conductor size, conduit fill, overcurrent protection, and code compliance with a licensed electrician, the applicable NEC edition, and your local Authority Having Jurisdiction (AHJ).",
   "copyrightNotice": "Internal calculation parameters only. Full NFPA/NEC tables are not redistributed or exposed as downloadable files.",
   "verificationFlags": [
-    "350 kcmil Table 9 reactance (XL: 0.040 PVC/Al, 0.050 Steel ohm/kft) was inferred from monotonic sequence between 300 and 400 kcmil because one web snippet transposed columns; verify against printed NFPA NEC codebook before production launch.",
+    "350 kcmil Table 9 reactance (XL: 0.040 PVC/Al, 0.050 Steel ohm/kft) was inferred from monotonic sequence between 300 and 400 kcmil because one web snippet transposed columns; pending printed NFPA NEC Table 9 verification (do not treat as codebook-confirmed).",
     "Chapter 9 Table 9 assumes 3 single conductors in conduit, 3-phase, 60 Hz, 75°C; applying Ze with multiplier 2 for 1-phase AC is an industry estimation practice.",
-    "Table 4 EMT/PVC Sch 40/RMC areas match pi*(ID/2)^2 within 0.005 in²; verify edge-case printed 40% rounded fill columns against printed NFPA NEC Table 4 before production launch.",
-    "Only THHN/THWN-2 concentric stranded/solid copper-equivalent outer dimensions (Ch.9 Table 5) are included in MVP; compact stranded aluminum (Table 5A), XHHW-2, and RHW-2 are deferred."
+    "Table 4 stores internal ID and total area (matching pi*(ID/2)^2 within 0.0005 in² across all 30 entries) and computes 40% fill dynamically as areaIn2 × 0.40; edge-case printed NFPA NEC Table 4 rounded 40% fill columns remain pending printed codebook verification.",
+    "Only THHN/THWN-2 concentric stranded/solid copper-equivalent outer dimensions (Ch.9 Table 5) are currently included; compact stranded aluminum (Table 5A), XHHW-2, and RHW-2 are not yet supported."
   ]
 }

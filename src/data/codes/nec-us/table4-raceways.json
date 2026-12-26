@@ -1,4 +1,5 @@
 {
+  "verificationNote": "Internal ID and total area only; 40% fill is computed dynamically as areaIn2 × 0.40 pending printed NFPA NEC Table 4 rounded 40% column verification",
   "raceways": {
     "EMT": {
       "label": "EMT (Electrical Metallic Tubing)",
