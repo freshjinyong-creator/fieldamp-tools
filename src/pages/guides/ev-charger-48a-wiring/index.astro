@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="48A EV Charger Wire Size & Conduit Guide (240V, 60A Breaker)"
+  description="Complete step-by-step sizing for a 48A continuous hardwired Level 2 EV charger: 125% rule (60A), 6 AWG copper THHN vs 60°C Romex, voltage drop, and EMT fill."
+  canonicalPath="/guides/ev-charger-48a-wiring/"
+>
+  <article class="prose">
+    <h1>48A EV Charger Wire Size &amp; Conduit Guide</h1>
+    <p class="subtitle">Why 6 AWG copper THHN in conduit passes a 60A breaker while 6/2 NM-B (Romex) stops at 55A.</p>
+    <p><a href="/?preset=ev-charger-48a">→ Open 48A EV Charger preset in the 3-in-1 calculator</a></p>
+
+    <h2>1. Continuous Load Sizing (48A × 1.25 = 60A)</h2>
+    <p>
+      Level 2 EV chargers frequently run at full current for three or more hours, so electrical code treats them as continuous loads. Both the branch-circuit overcurrent device and minimum conductor ampacity must be sized at 125% of nameplate current: <code>48A × 1.25 = 60A</code>. That dictates a standard <strong>60A two-pole breaker</strong> (Table 240.6(A)) and a minimum usable conductor ampacity of 60A.
+    </p>
+
+    <h2>2. THHN in Conduit (75°C) vs. NM-B Cable (60°C)</h2>
+    <p>
+      This is the single biggest residential EV wiring mistake. <strong>Type NM-B (Romex)</strong> is restricted to the <strong>60°C column</strong> of Table 310.16, where 6 AWG copper is rated at only <strong>55A</strong> — five amps short of the 60A continuous requirement. In contrast, individual <strong>THHN / THWN-2 copper conductors in EMT or PVC conduit</strong> terminated on 75°C-listed lugs use the 75°C column, where 6 AWG copper is rated at <strong>65A</strong> (and 90°C for derating starting point).
+    </p>
+
+    <h2>3. Long Runs (100 ft vs. 150 ft Voltage Drop)</h2>
+    <p>
+      Always calculate voltage drop at the actual charging load (48A), not 60A, unless your charger specification states otherwise. At 240V single-phase in steel EMT (PF ≈ 0.99):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>One-Way Distance</th><th>6 AWG Cu Drop</th><th>4 AWG Cu Drop</th><th>Recommended Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>50 ft</td><td>2.36V (0.98%)</td><td>1.49V (0.62%)</td><td>6 AWG Cu passes easily</td></tr>
+          <tr><td>100 ft</td><td>4.73V (1.97%)</td><td>2.99V (1.24%)</td><td>6 AWG Cu passes (&lt;3%)</td></tr>
+          <tr><td>150 ft</td><td>7.09V (2.95%)</td><td>4.48V (1.87%)</td><td>6 AWG Cu borderline; 4 AWG recommended</td></tr>
+          <tr><td>200 ft</td><td>9.45V (3.94%)</td><td>5.97V (2.49%)</td><td>Upsize to 4 AWG Cu (+ upsize EGC per 250.122(B))</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Minimum Conduit Size &amp; Ground Wire</h2>
+    <p>
+      With a 60A breaker, Table 250.122 requires at least a <strong>10 AWG copper EGC</strong>. Bundling two 6 AWG THHN phase wires (<code>0.0507 in²</code> each) plus one 10 AWG THHN ground (<code>0.0211 in²</code>) yields <code>0.1225 in²</code> total area. Because 1/2" EMT's 40% limit is only <code>0.1216 in²</code> (<code>0.304 × 0.40</code>), you need <strong>3/4" EMT</strong> (23.0% fill). If you upsize phase wires to 4 AWG Cu at 200 ft, strict Section 250.122(B) math yields <code>10,380 × (41,740 / 26,240) = 16,511.5 CM</code> — just 1.5 CM above 8 AWG Cu (<code>16,510 CM</code>) — so FieldAmp conservatively recommends <strong>6 AWG Cu</strong> (confirm whether your AHJ accepts 8 AWG rounding).
+    </p>
+    <p>
+      Note that torque specifications on EV charger terminals, GFCI breaker requirements for receptacles vs hardwired EVSEs, and ambient garage temperatures above 30°C must always be confirmed with the charger installation manual and local AHJ.
+    </p>
+    <h2>5. Common Field Pitfalls on 48A EV Circuits</h2>
+    <ul>
+      <li><strong>Installing a NEMA 14-50 receptacle on a 60A circuit:</strong> A standard 14-50R outlet is rated 50A maximum and cannot serve a 48A continuous load on a 60A breaker. Full 48A charging requires a hardwired wall connector.</li>
+      <li><strong>Skipping torque verification on aluminum or copper lugs:</strong> Loose terminal screws generate localized I²R heat that melts charger terminal blocks even when wire gauge passes code. Always use a calibrated torque screwdriver or wrench matching the manufacturer label.</li>
+      <li><strong>Forgetting attic or rooftop derating:</strong> Running 6 AWG THHN across a 46–50°C summer attic cuts 90°C ampacity from <code>75A × 0.82 = 61.5A</code> — barely clearing 60A with zero bundling allowance. Adding a second circuit (4 CCCs) drops it to <code>49.2A</code>, forcing an upgrade to <strong>4 AWG copper</strong>.</li>
+      <li><strong>Neutral conductor waste on hardwired EVSE:</strong> Most hardwired Level 2 EV chargers need only two hots (L1, L2) and one ground (EGC) — no neutral is required unless specified by the manufacturer manual.</li>
+    </ul>
+    <h2>6. Quick Pre-Inspection Checklist</h2>
+    <p>
+      Before calling for final inspection, confirm: breaker rating matches 60A continuous duty (and manufacturer max OCPD label), wire insulation and termination temperatures are compatible (75°C or 90°C marked), conduit fill stays below 40% including ground wire, and the installation manual's disconnect or placard requirements are met for your local adopted code edition.
+    </p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

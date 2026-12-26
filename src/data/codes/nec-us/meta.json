@@ -1,0 +1,13 @@
+{
+  "codeSystem": "nec-us",
+  "editionReference": "NEC 2023 (reference methodology; verify adopted edition with local AHJ — 2026 adoption varies by state)",
+  "lastCrossChecked": "2026-12-26",
+  "disclaimer": "For reference and planning estimates only. Always verify final conductor size, conduit fill, overcurrent protection, and code compliance with a licensed electrician, the applicable NEC edition, and your local Authority Having Jurisdiction (AHJ).",
+  "copyrightNotice": "Internal calculation parameters only. Full NFPA/NEC tables are not redistributed or exposed as downloadable files.",
+  "verificationFlags": [
+    "350 kcmil Table 9 reactance (XL: 0.040 PVC/Al, 0.050 Steel ohm/kft) was inferred from monotonic sequence between 300 and 400 kcmil because one web snippet transposed columns; verify against printed NFPA NEC codebook before production launch.",
+    "Chapter 9 Table 9 assumes 3 single conductors in conduit, 3-phase, 60 Hz, 75°C; applying Ze with multiplier 2 for 1-phase AC is an industry estimation practice.",
+    "Table 4 EMT/PVC Sch 40/RMC areas match pi*(ID/2)^2 within 0.005 in²; verify edge-case printed 40% rounded fill columns against printed NFPA NEC Table 4 before production launch.",
+    "Only THHN/THWN-2 concentric stranded/solid copper-equivalent outer dimensions (Ch.9 Table 5) are included in MVP; compact stranded aluminum (Table 5A), XHHW-2, and RHW-2 are deferred."
+  ]
+}

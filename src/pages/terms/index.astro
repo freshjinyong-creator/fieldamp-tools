@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="Terms of Use — FieldAmp"
+  description="Terms of use and limitation of liability for FieldAmp electrical estimation calculators."
+  canonicalPath="/terms/"
+>
+  <article class="prose">
+    <h1>Terms of Use</h1>
+    <p><em>Last updated: December 26, 2026</em></p>
+    <p>
+      FieldAmp provides estimation calculators "as is" without warranties of any kind, express or implied, regarding accuracy, completeness, or fitness for a particular electrical installation.
+    </p>
+    <h2>No Professional Engineering Advice</h2>
+    <p>
+      Nothing on this site constitutes stamped electrical engineering advice, code interpretation, or a substitute for inspecting manufacturer installation instructions and locally adopted codes. Improper electrical design can cause shock, arc flash, equipment damage, or fire.
+    </p>
+    <h2>Limitation of Liability</h2>
+    <p>
+      By using FieldAmp, you agree to independently verify all outputs with a licensed electrician and your local Authority Having Jurisdiction (AHJ) before purchasing materials or energising equipment.
+    </p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

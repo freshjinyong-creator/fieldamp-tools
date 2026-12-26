@@ -1,0 +1,26 @@
+{
+  "kFactorAt75C": {
+    "copper": 12.9,
+    "aluminum": 21.2
+  },
+  "conductors": [
+    { "size": "14", "cmil": 4110, "cuSolidOhmKft": 3.07, "cuStrandedOhmKft": 3.14, "alOhmKft": null },
+    { "size": "12", "cmil": 6530, "cuSolidOhmKft": 1.93, "cuStrandedOhmKft": 1.98, "alOhmKft": 3.25 },
+    { "size": "10", "cmil": 10380, "cuSolidOhmKft": 1.21, "cuStrandedOhmKft": 1.24, "alOhmKft": 2.04 },
+    { "size": "8", "cmil": 16510, "cuSolidOhmKft": 0.764, "cuStrandedOhmKft": 0.778, "alOhmKft": 1.28 },
+    { "size": "6", "cmil": 26240, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.491, "alOhmKft": 0.808 },
+    { "size": "4", "cmil": 41740, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.308, "alOhmKft": 0.508 },
+    { "size": "3", "cmil": 52620, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.245, "alOhmKft": 0.403 },
+    { "size": "2", "cmil": 66360, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.194, "alOhmKft": 0.319 },
+    { "size": "1", "cmil": 83690, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.154, "alOhmKft": 0.253 },
+    { "size": "1/0", "cmil": 105600, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.122, "alOhmKft": 0.201 },
+    { "size": "2/0", "cmil": 133100, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.0967, "alOhmKft": 0.159 },
+    { "size": "3/0", "cmil": 167800, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.0766, "alOhmKft": 0.126 },
+    { "size": "4/0", "cmil": 211600, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.0608, "alOhmKft": 0.100 },
+    { "size": "250", "cmil": 250000, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.0515, "alOhmKft": 0.0847 },
+    { "size": "300", "cmil": 300000, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.0429, "alOhmKft": 0.0707 },
+    { "size": "350", "cmil": 350000, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.0367, "alOhmKft": 0.0605 },
+    { "size": "400", "cmil": 400000, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.0321, "alOhmKft": 0.0529 },
+    { "size": "500", "cmil": 500000, "cuSolidOhmKft": null, "cuStrandedOhmKft": 0.0258, "alOhmKft": 0.0424 }
+  ]
+}

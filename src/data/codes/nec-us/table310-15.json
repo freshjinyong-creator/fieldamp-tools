@@ -1,0 +1,29 @@
+{
+  "ambientCorrection": [
+    { "minC": -40, "maxC": 10, "f60": 1.29, "f75": 1.20, "f90": 1.15 },
+    { "minC": 11, "maxC": 15, "f60": 1.22, "f75": 1.15, "f90": 1.12 },
+    { "minC": 16, "maxC": 20, "f60": 1.15, "f75": 1.11, "f90": 1.08 },
+    { "minC": 21, "maxC": 25, "f60": 1.08, "f75": 1.05, "f90": 1.04 },
+    { "minC": 26, "maxC": 30, "f60": 1.00, "f75": 1.00, "f90": 1.00 },
+    { "minC": 31, "maxC": 35, "f60": 0.91, "f75": 0.94, "f90": 0.96 },
+    { "minC": 36, "maxC": 40, "f60": 0.82, "f75": 0.88, "f90": 0.91 },
+    { "minC": 41, "maxC": 45, "f60": 0.71, "f75": 0.82, "f90": 0.87 },
+    { "minC": 46, "maxC": 50, "f60": 0.58, "f75": 0.75, "f90": 0.82 },
+    { "minC": 51, "maxC": 55, "f60": 0.41, "f75": 0.67, "f90": 0.76 },
+    { "minC": 56, "maxC": 60, "f60": null, "f75": 0.58, "f90": 0.71 },
+    { "minC": 61, "maxC": 65, "f60": null, "f75": 0.47, "f90": 0.65 },
+    { "minC": 66, "maxC": 70, "f60": null, "f75": 0.33, "f90": 0.58 },
+    { "minC": 71, "maxC": 75, "f60": null, "f75": null, "f90": 0.50 },
+    { "minC": 76, "maxC": 80, "f60": null, "f75": null, "f90": 0.41 },
+    { "minC": 81, "maxC": 85, "f60": null, "f75": null, "f90": 0.29 }
+  ],
+  "conductorAdjustment": [
+    { "minCount": 1, "maxCount": 3, "factor": 1.00 },
+    { "minCount": 4, "maxCount": 6, "factor": 0.80 },
+    { "minCount": 7, "maxCount": 9, "factor": 0.70 },
+    { "minCount": 10, "maxCount": 20, "factor": 0.50 },
+    { "minCount": 21, "maxCount": 30, "factor": 0.45 },
+    { "minCount": 31, "maxCount": 40, "factor": 0.40 },
+    { "minCount": 41, "maxCount": 999, "factor": 0.35 }
+  ]
+}

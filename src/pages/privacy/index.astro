@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — FieldAmp"
+  description="How FieldAmp handles local browser calculations, theme preferences, URL share links, and future analytics/advertising disclosures."
+  canonicalPath="/privacy/"
+>
+  <article class="prose">
+    <h1>Privacy Policy</h1>
+    <p><em>Last updated: December 26, 2026</em></p>
+    <p>
+      All electrical calculations on FieldAmp execute strictly in your web browser. We do not transmit your load amps, wire sizes, conduit runs, or jobsite parameters to any backend server or database.
+    </p>
+    <h2>Local Storage</h2>
+    <p>
+      We store only your light/dark theme preference in browser <code>localStorage</code> under the key <code>fieldamp-theme</code>. Clearing your browser storage removes it immediately.
+    </p>
+    <h2>Shareable Links</h2>
+    <p>
+      When you click Share Link, your current calculator settings are encoded in the URL query string locally so you can paste the link to a colleague. Anyone with that link can view those numeric parameters.
+    </p>
+    <h2>Advertising &amp; Cookies (Future Production Notice)</h2>
+    <p>
+      This local MVP contains no third-party ad scripts, cookies, or trackers. If third-party advertising (such as Google AdSense) is enabled after public launch, this policy will be updated with EEA/UK Consent Mode v2 controls and GDPR/CCPA disclosures prior to activating ads.
+    </p>
+  </article>
+</BaseLayout>

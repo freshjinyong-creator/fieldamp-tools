@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="100A Subpanel Feeder Sizing Guide — Copper vs Aluminum (100–200 ft)"
+  description="How to size a 100A 240V subpanel feeder over 100, 150, and 200 ft with aluminum vs copper THHN, voltage drop upsizing, 250.122(B) EGC scaling, and PVC Sch 40 fill."
+  canonicalPath="/guides/100a-subpanel-feeder-sizing/"
+>
+  <article class="prose">
+    <h1>100A Subpanel Feeder Sizing Guide (Copper vs. Aluminum)</h1>
+    <p class="subtitle">Comparing base ampacity, voltage drop breakpoints, proportional ground upsizing, and PVC conduit size from 50 ft to 200 ft.</p>
+    <p><a href="/?preset=subpanel-100a">→ Open 100A Subpanel preset in the 3-in-1 calculator</a></p>
+
+    <h2>1. Minimum Ampacity Baseline (75°C Terminals)</h2>
+    <p>
+      For a standard 100A feeder using 75°C-rated lugs (Table 310.16):
+    </p>
+    <ul>
+      <li><strong>Copper:</strong> Minimum <strong>3 AWG Cu</strong> (rated 100A at 75°C). Many contractors stock 2 AWG Cu (115A) as a practical upgrade.</li>
+      <li><strong>Aluminum:</strong> Minimum <strong>1 AWG Al</strong> (rated 100A at 75°C). 2 AWG Al is rated only 90A at 75°C and cannot protect a general 100A feeder unless special residential service rules apply (do not confuse service entrance Table 310.12 with standard subpanel feeders).</li>
+    </ul>
+
+    <h2>2. Distance Breakpoints (240V 1-Phase, 100A Load)</h2>
+    <p>
+      As soon as a detached building sits 120–200 ft from the main panel, voltage drop—not ampacity—governs the wire gauge. At 240V single-phase in PVC Schedule 40 conduit (PF = 0.90, Table 9 AC impedance):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>One-Way Run</th><th>Min Aluminum (≤3%)</th><th>EGC (250.122(B))</th><th>Min Copper (≤3%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>100 ft</td><td>1 AWG Al (2.04%)</td><td>6 AWG Al</td><td>3 AWG Cu (2.05%)</td></tr>
+          <tr><td>150 ft</td><td>1/0 AWG Al (2.49%)</td><td>4 AWG Al (upsized)</td><td>2 AWG Cu (2.38%)</td></tr>
+          <tr><td>200 ft</td><td>2/0 AWG Al (2.71%)</td><td>4 AWG Al (upsized)</td><td>1 AWG Cu (2.58%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Note that the percentages above match FieldAmp's Chapter 9 Table 9 engine at full 100A load and <code>PF = 0.90</code>. If your calculated workshop demand is closer to 65–75A, enter your real demand load instead of the 100A breaker rating to avoid buying unnecessary conductor size.
+    </p>
+
+    <h2>3. Why 100A Subpanel Feeders Need a 4-Wire Run</h2>
+    <p>
+      Modern detached subpanels require isolated neutral and equipment grounding buses—meaning <strong>two ungrounded hots, one neutral, and one EGC</strong> (plus grounding electrode system at the detached building). Always check the conduit fill using all four conductors in the bundle. For 3 × 1/0 AWG Al + 1 × 4 AWG Al THHN in PVC Sch 40, total area is <code>0.6389 in²</code>, requiring <strong>1-1/2" PVC Sch 40</strong> (32.2% fill). At 200 ft, 3 × 2/0 AWG Al + 1 × 4 AWG Al hits <code>0.7493 in²</code> (37.7% fill in 1-1/2"), still legal under the 40% cap (<code>0.7944 in²</code>) but tight enough that most crews step up to <strong>2" PVC Sch 40</strong> (22.8% fill) for an easier pull and future expansion.
+    </p>
+
+    <h2>4. Cost vs. Installation Trade-Off</h2>
+    <p>
+      Aluminum feeders dramatically reduce material cost at 100A–200A ratings, provided terminations are dual-rated (AL7CU / AL9CU), anti-oxidant compound is applied where specified by the manufacturer, and lugs are torqued with a calibrated wrench. Copper simplifies bending radius in tight enclosures and saves one conduit trade size in some layouts, at substantially higher wire cost.
+    </p>
+
+    <h2>5. Checking Underground Burial Depth &amp; Wet Locations</h2>
+    <p>
+      Any outdoor conduit run between a house and a detached workshop is considered a <strong>wet location</strong>, even when buried inside sealed PVC Schedule 40. That means indoor-only THHN is prohibited unless dual-rated as <strong>THWN-2</strong> (or XHHW-2). Most dual-rated building wire stocked at supply houses carries THHN/THWN-2 printing on the jacket, but always inspect the cable markings before pulling underground.
+    </p>
+    <p>
+      Verify minimum burial cover depths with your local AHJ and Table 300.5 (typically 18 inches for rigid nonmetallic PVC conduit in residential yards, 24 inches under driveways unless thicker concrete/RMC exceptions apply, and expansion fittings where PVC emerges from frost-heave soil).
+    </p>
+
+    <h2>6. Neutral &amp; Ground Isolation at the Detached Building</h2>
+    <p>
+      Unlike a main service panel where the neutral and ground buses are bonded together, a subpanel in a separate structure must keep the neutral bus strictly <strong>isolated</strong> from the metal enclosure and grounding bus, remove any green bonding screw, and establish a local grounding electrode system (such as two ground rods driven 6+ ft apart unless exempted) connected to the equipment ground bar.
+    </p>
+
+    <h2>7. Field Q&amp;A: Common 100A Subpanel Pitfalls</h2>
+    <h3>Q: Do upsized copper feeders also trigger Section 250.122(B) EGC upsizing?</h3>
+    <p>
+      Yes. A 100A breaker starts with an <strong>8 AWG Cu</strong> (<code>16,510 CM</code>) or <strong>6 AWG Al</strong> (<code>26,240 CM</code>) ground. When voltage drop forces aluminum from 1 AWG (<code>83,690 CM</code>) to 1/0 AWG (<code>105,600 CM</code>), proportional scaling requires <code>33,110 CM</code>, bumping the ground to <strong>4 AWG Al</strong> (<code>41,740 CM</code>). At 200 ft with 2/0 AWG Al (<code>133,100 CM</code>), the calculation lands at <code>41,732 CM</code> — just 8 CM below 4 AWG Al. On copper at 200 ft, going from 3 AWG (<code>52,620 CM</code>) to 1 AWG (<code>83,690 CM</code>) yields <code>26,258 CM</code>, which is <strong>18 CM over 6 AWG Cu</strong> (<code>26,240 CM</code>). Check whether your inspector accepts standard trade rounding or strictly expects 4 AWG Cu.
+    </p>
+
+    <h3>Q: Will 1/0 or 2/0 aluminum wire physically fit inside a compact 100A subpanel?</h3>
+    <p>
+      Often not. Budget 100A main-lug panels frequently max out at 1 AWG or 1/0 wire gauges. Rather than trimming strands (a serious code violation), either mount a 125A or 200A-frame subpanel (protected by the 100A breaker in the main panel) whose lugs accept 2/0–4/0 Al directly, or install UL-listed pin-type reducer lugs rated for the exact conductor alloy and enclosure temperature.
+    </p>
+
+    <h3>Q: Should I use SER cable, MHF cable, or individual THHN/THWN-2 conductors?</h3>
+    <p>
+      Match the cable listing to every zone of the run. Type <strong>SER</strong> cable cannot be pulled underground because underground conduit is a wet location. <strong>MHF</strong> (mobile home feeder) uses wet-rated XHHW-2 conductors, yet it lacks the flame-retardant outer jacket required for unprotected interior runs past short stub-ins unless enclosed in raceway. Individual <strong>THHN/THWN-2</strong> conductors inside PVC Sch 40 transition cleanly from trench to interior wall without splicing.
+    </p>
+
+    <h3>Q: Can I reduce the neutral conductor size on a detached workshop feeder?</h3>
+    <p>
+      Only after documenting a formal load calculation showing a lower maximum unbalanced load (for example, a shop dominated by 240V welders, mini-splits, or EV chargers). For mixed 120V/240V workshops or future ADUs, pulling a full-size neutral preserves headroom and avoids re-pulling conduit later. Never omit the separate insulated neutral or equipment ground on a 4-wire feeder.
+    </p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

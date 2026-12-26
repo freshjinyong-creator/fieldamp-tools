@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IntegratedCalc from '../../components/IntegratedCalc.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="Voltage Drop Calculator — Table 8 K/CM, DC & Table 9 AC Impedance"
+  description="Calculate single-phase, 3-phase, and DC voltage drop using NEC Chapter 9 Table 9 effective AC impedance (steel/aluminum/PVC conduit), Table 8 resistance, or K/CM."
+  canonicalPath="/voltage-drop-calculator/"
+>
+  <h1>Voltage Drop Calculator (DC, 1-Phase &amp; 3-Phase)</h1>
+  <p class="subtitle">
+    Compare Chapter 9 Table 9 effective AC impedance across steel, aluminum, and PVC conduit against Table 8 DC resistance and the classic K-factor formula (<code>K·I·L / CM</code>).
+  </p>
+
+  <IntegratedCalc defaultPreset="subpanel-100a" />
+
+  <article class="prose">
+    <h2>Exact Voltage Drop Formulas (Avoiding the /1,000 Mistake)</h2>
+    <p>
+      One of the most damaging mistakes circulating in online electrical guides is dividing the resistivity constant <code>K</code> by <code>1,000</code> instead of circular mils (<code>CM</code>). Because <code>K</code> is expressed in <strong>Ω·CM/ft</strong> (approximately 12.9 for copper and 21.2 for aluminum at 75°C), dividing by 1,000 produces errors of <strong>6.5× on 12 AWG</strong> and up to <strong>500× on 500 kcmil</strong>.
+    </p>
+    <ul>
+      <li><strong>K-factor resistance approximation (DC / unity PF):</strong> <code>VD = (m × K × I × L) / CM</code></li>
+      <li><strong>Table 8 resistance (Ω/1,000 ft):</strong> <code>VD = (m × I × L × Rdc) / 1,000</code></li>
+      <li><strong>Table 9 AC effective impedance (60 Hz, 75°C):</strong> <code>Ze = R·cos(θ) + XL·sin(arccos(θ))</code>, then <code>VD = (m × I × L × Ze) / 1,000</code></li>
+    </ul>
+    <p>
+      Here <code>m = 2</code> for DC and single-phase two-wire circuits, and <code>m = √3 (≈1.732)</code> for balanced three-phase circuits. Length <code>L</code> is always the <strong>one-way</strong> distance in feet.
+    </p>
+
+    <h2>Why Conduit Material Changes AC Voltage Drop</h2>
+    <p>
+      For small gauges like 12 AWG or 10 AWG, conductor resistance dominates and steel versus PVC conduit makes almost no difference. Once conductors reach <strong>1/0 AWG through 500 kcmil</strong> on reactive loads (motors, transformers, lower power factors), magnetic coupling inside steel EMT or RMC raises both AC resistance (eddy current/hysteresis losses) and inductive reactance (<code>XL</code>) compared to non-magnetic PVC conduit.
+    </p>
+    <p>
+      For instance, on a 300 ft 3-phase 480V motor feeder using 250 kcmil copper at PF = 0.85, switching from PVC (<code>R = 0.052, XL = 0.041</code>) to steel conduit (<code>R = 0.054, XL = 0.052</code>) raises effective impedance noticeably because <code>XL</code> jumps by more than 25%.
+    </p>
+
+    <h2>Worked Example: 240V 100A Feeder at 150 ft vs 200 ft</h2>
+    <p>
+      Using uncoated copper at 75°C (Table 8 DC resistance), <strong>2 AWG copper</strong> (<code>0.194 Ω/kft</code>) at 100A and 150 ft one-way drops <code>2 × 100 × 150 × 0.194 / 1,000 = 5.82V (2.43%)</code>, staying comfortably below 3%. Extending the same run to 200 ft pushes 2 AWG copper to <code>7.76V (3.23%)</code>, which requires stepping up to <strong>1 AWG copper</strong> (<code>0.154 Ω/kft</code>) for <code>6.16V (2.57%)</code>.
+    </p>
+
+    <h2>FAQ</h2>
+    <h3>What power factor should I use for EV chargers or resistive heaters?</h3>
+    <p>
+      Modern Level 2 EV chargers and electric resistance heaters operate near unity power factor (<code>0.98–1.00</code>). Motor circuits and fluorescent/commercial lighting loads commonly run near <code>0.80–0.85</code> (the Table 9 baseline printed value).
+    </p>
+    <h3>Does FieldAmp handle single-phase with Table 9 accurately?</h3>
+    <p>
+      Chapter 9 Table 9 is published for three single conductors in conduit (3-phase, 60 Hz, 75°C). Multiplying Table 9 effective impedance by <code>2</code> instead of <code>√3</code> for single-phase AC runs is standard estimation practice in major manufacturer calculators; FieldAmp discloses this assumption directly in the formula breakdown accordion.
+    </p>
+    <h3>How do parallel runs change voltage drop calculations?</h3>
+    <p>
+      For large feeders where conductors 1/0 AWG and larger are installed in parallel sets per phase (subject to Section 310.10(G) requirements for equal length, material, size, insulation, and termination), electrical resistance and reactance are divided equally by the number of parallel conductors per phase. Running two parallel 250 kcmil copper conductors per phase halves both resistance and inductive reactance, cutting voltage drop exactly in half compared to a single 250 kcmil run carrying the same total load current. Parallel conductors also reduce conduit pull tension and keep lug sizes practical.
+    </p>
+    <h3>What is the difference between one-way distance and round-trip wire length?</h3>
+    <p>
+      Always enter the <strong>one-way</strong> distance from the source panel to the load equipment. FieldAmp's formula multiplier already accounts for the return path: single-phase and DC circuits multiply by <code>2</code> (outgoing plus return conductor), while balanced three-phase circuits multiply by <code>√3 ≈ 1.732</code>. Accidentally entering round-trip wire footage doubles the calculated voltage drop and forces costly unnecessary wire upsizing.
+    </p>
+  </article>
+
+  <Disclaimer />
+</BaseLayout>

@@ -1,0 +1,23 @@
+{
+  "insulation": "THHN/THWN-2",
+  "conductors": [
+    { "size": "14", "diameterIn": 0.111, "areaIn2": 0.0097 },
+    { "size": "12", "diameterIn": 0.130, "areaIn2": 0.0133 },
+    { "size": "10", "diameterIn": 0.164, "areaIn2": 0.0211 },
+    { "size": "8", "diameterIn": 0.216, "areaIn2": 0.0366 },
+    { "size": "6", "diameterIn": 0.254, "areaIn2": 0.0507 },
+    { "size": "4", "diameterIn": 0.324, "areaIn2": 0.0824 },
+    { "size": "3", "diameterIn": 0.352, "areaIn2": 0.0973 },
+    { "size": "2", "diameterIn": 0.384, "areaIn2": 0.1158 },
+    { "size": "1", "diameterIn": 0.446, "areaIn2": 0.1562 },
+    { "size": "1/0", "diameterIn": 0.486, "areaIn2": 0.1855 },
+    { "size": "2/0", "diameterIn": 0.532, "areaIn2": 0.2223 },
+    { "size": "3/0", "diameterIn": 0.584, "areaIn2": 0.2679 },
+    { "size": "4/0", "diameterIn": 0.642, "areaIn2": 0.3237 },
+    { "size": "250", "diameterIn": 0.711, "areaIn2": 0.3970 },
+    { "size": "300", "diameterIn": 0.766, "areaIn2": 0.4608 },
+    { "size": "350", "diameterIn": 0.817, "areaIn2": 0.5242 },
+    { "size": "400", "diameterIn": 0.864, "areaIn2": 0.5863 },
+    { "size": "500", "diameterIn": 0.949, "areaIn2": 0.7073 }
+  ]
+}

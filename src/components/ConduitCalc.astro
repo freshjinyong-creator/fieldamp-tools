@@ -1,0 +1,93 @@
+---
+import { WIRE_SIZES } from '../lib/nec/schema';
+import { formatWireSize } from '../lib/nec/units';
+---
+
+<section id="conduit-calc" aria-label="Standalone Conduit Fill Calculator">
+  <div id="cf-card" class="result-sticky status-PASS" aria-live="polite">
+    <div class="result-top">
+      <strong style="font-size:0.9rem;color:var(--text-muted);">Conduit Fill Result</strong>
+      <span id="cf-badge" class="status-badge PASS">✓ PASS</span>
+    </div>
+    <div class="result-metrics">
+      <div class="metric-box">
+        <span class="metric-label">Fill / Limit</span>
+        <span id="cf-fill" class="metric-value">22.5% / 40%</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">Conduit</span>
+        <span id="cf-rec" class="metric-value">3/4" EMT</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">Max Same-Size</span>
+        <span id="cf-max" class="metric-value">16× 12 AWG</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-card">
+    <div class="field-grid">
+      <div class="field">
+        <label for="cf-rw">Raceway Type</label>
+        <select id="cf-rw">
+          <option value="EMT" selected>EMT (Electrical Metallic Tubing)</option>
+          <option value="PVC40">PVC Schedule 40</option>
+          <option value="RMC">RMC (Rigid Metal Conduit)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cf-trade">Trade Size</label>
+        <select id="cf-trade">
+          <option value="auto">Auto (Smallest Passing)</option>
+          <option value="1/2">1/2"</option>
+          <option value="3/4" selected>3/4"</option>
+          <option value="1">1"</option>
+          <option value="1-1/4">1-1/4"</option>
+          <option value="1-1/2">1-1/2"</option>
+          <option value="2">2"</option>
+          <option value="2-1/2">2-1/2"</option>
+          <option value="3">3"</option>
+          <option value="3-1/2">3-1/2"</option>
+          <option value="4">4"</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cf-w1">Conductor #1 (THHN)</label>
+        <select id="cf-w1">
+          {WIRE_SIZES.map((s) => <option value={s} selected={s === '12'}>{formatWireSize(s)}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="cf-c1">Qty #1</label>
+        <input id="cf-c1" type="number" inputmode="numeric" min="0" max="300" value="9" />
+      </div>
+      <div class="field">
+        <label for="cf-w2">Conductor #2 (Mixed Bundle)</label>
+        <select id="cf-w2">
+          {WIRE_SIZES.map((s) => <option value={s} selected={s === '10'}>{formatWireSize(s)}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="cf-c2">Qty #2 (0 = Same-Size Only)</label>
+        <input id="cf-c2" type="number" inputmode="numeric" min="0" max="300" value="0" />
+      </div>
+    </div>
+    <div class="check-row">
+      <label class="check-label">
+        <input id="cf-nipple" type="checkbox" />
+        Nipple ≤ 24 in (60% Fill — Ch.9 Note 4)
+      </label>
+    </div>
+  </div>
+
+  <details class="accordion" open>
+    <summary><span>▾ Area Breakdown &amp; Jam Ratio Check</span></summary>
+    <div id="cf-detail" class="accordion-body"></div>
+  </details>
+</section>
+
+<script>
+  import { initConduitCalc } from '../scripts/conduitClient';
+  const root = document.getElementById('conduit-calc');
+  if (root) initConduitCalc(root);
+</script>

@@ -1,0 +1,10 @@
+{
+  "oneConductor": 0.53,
+  "twoConductors": 0.31,
+  "threeOrMoreConductors": 0.40,
+  "nippleMaxLengthIn": 24,
+  "nippleFill": 0.60,
+  "note7RoundUpThreshold": 0.8,
+  "jamRatioWarningMin": 2.8,
+  "jamRatioWarningMax": 3.2
+}

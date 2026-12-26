@@ -1,0 +1,52 @@
+{
+  "raceways": {
+    "EMT": {
+      "label": "EMT (Electrical Metallic Tubing)",
+      "reactanceGroup": "steel",
+      "sizes": [
+        { "tradeSize": "1/2", "metricDesignator": 16, "idIn": 0.622, "areaIn2": 0.304 },
+        { "tradeSize": "3/4", "metricDesignator": 21, "idIn": 0.824, "areaIn2": 0.533 },
+        { "tradeSize": "1", "metricDesignator": 27, "idIn": 1.049, "areaIn2": 0.864 },
+        { "tradeSize": "1-1/4", "metricDesignator": 35, "idIn": 1.380, "areaIn2": 1.496 },
+        { "tradeSize": "1-1/2", "metricDesignator": 41, "idIn": 1.610, "areaIn2": 2.036 },
+        { "tradeSize": "2", "metricDesignator": 53, "idIn": 2.067, "areaIn2": 3.356 },
+        { "tradeSize": "2-1/2", "metricDesignator": 63, "idIn": 2.731, "areaIn2": 5.858 },
+        { "tradeSize": "3", "metricDesignator": 78, "idIn": 3.356, "areaIn2": 8.846 },
+        { "tradeSize": "3-1/2", "metricDesignator": 91, "idIn": 3.834, "areaIn2": 11.545 },
+        { "tradeSize": "4", "metricDesignator": 103, "idIn": 4.334, "areaIn2": 14.753 }
+      ]
+    },
+    "PVC40": {
+      "label": "PVC Schedule 40",
+      "reactanceGroup": "pvc",
+      "sizes": [
+        { "tradeSize": "1/2", "metricDesignator": 16, "idIn": 0.602, "areaIn2": 0.285 },
+        { "tradeSize": "3/4", "metricDesignator": 21, "idIn": 0.804, "areaIn2": 0.508 },
+        { "tradeSize": "1", "metricDesignator": 27, "idIn": 1.029, "areaIn2": 0.832 },
+        { "tradeSize": "1-1/4", "metricDesignator": 35, "idIn": 1.360, "areaIn2": 1.453 },
+        { "tradeSize": "1-1/2", "metricDesignator": 41, "idIn": 1.590, "areaIn2": 1.986 },
+        { "tradeSize": "2", "metricDesignator": 53, "idIn": 2.047, "areaIn2": 3.291 },
+        { "tradeSize": "2-1/2", "metricDesignator": 63, "idIn": 2.445, "areaIn2": 4.695 },
+        { "tradeSize": "3", "metricDesignator": 78, "idIn": 3.042, "areaIn2": 7.268 },
+        { "tradeSize": "3-1/2", "metricDesignator": 91, "idIn": 3.521, "areaIn2": 9.737 },
+        { "tradeSize": "4", "metricDesignator": 103, "idIn": 3.998, "areaIn2": 12.554 }
+      ]
+    },
+    "RMC": {
+      "label": "RMC (Rigid Metal Conduit)",
+      "reactanceGroup": "steel",
+      "sizes": [
+        { "tradeSize": "1/2", "metricDesignator": 16, "idIn": 0.632, "areaIn2": 0.314 },
+        { "tradeSize": "3/4", "metricDesignator": 21, "idIn": 0.836, "areaIn2": 0.549 },
+        { "tradeSize": "1", "metricDesignator": 27, "idIn": 1.063, "areaIn2": 0.887 },
+        { "tradeSize": "1-1/4", "metricDesignator": 35, "idIn": 1.394, "areaIn2": 1.526 },
+        { "tradeSize": "1-1/2", "metricDesignator": 41, "idIn": 1.624, "areaIn2": 2.071 },
+        { "tradeSize": "2", "metricDesignator": 53, "idIn": 2.083, "areaIn2": 3.408 },
+        { "tradeSize": "2-1/2", "metricDesignator": 63, "idIn": 2.489, "areaIn2": 4.866 },
+        { "tradeSize": "3", "metricDesignator": 78, "idIn": 3.090, "areaIn2": 7.499 },
+        { "tradeSize": "3-1/2", "metricDesignator": 91, "idIn": 3.570, "areaIn2": 10.010 },
+        { "tradeSize": "4", "metricDesignator": 103, "idIn": 4.050, "areaIn2": 12.882 }
+      ]
+    }
+  }
+}

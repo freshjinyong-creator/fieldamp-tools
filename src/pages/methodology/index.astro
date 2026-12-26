@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import meta from '../../data/codes/nec-us/meta.json';
+import table9 from '../../data/codes/nec-us/table9-ac.json';
+---
+
+<BaseLayout
+  title="Methodology & Verification Notes — FieldAmp"
+  description="Exact formulas, unit assumptions, NFPA copyright hygiene, automated Vitest checks, and constants flagged for codebook verification."
+  canonicalPath="/methodology/"
+>
+  <article class="prose">
+    <h1>Methodology &amp; Verification Notes</h1>
+    <p><strong>Reference Baseline:</strong> {meta.editionReference}</p>
+    <p><strong>Last Cross-Check Date:</strong> {meta.lastCrossChecked}</p>
+
+    <h2>1. Calculation Pipeline</h2>
+    <ol>
+      <li><strong>Ampacity &amp; Derating:</strong> Table 310.16 lookup paired with ambient correction (Table 310.15(B)(1)), bundling adjustment for &gt;3 CCCs (Table 310.15(C)(1)), 125% continuous load factor, Section 240.4(D) small-conductor OCPD limits, and Section 110.14(C) terminal temperature capping.</li>
+      <li><strong>Voltage Drop:</strong> Three explicit selectable modes: Table 8 K-factor approximation (<code>m·K·I·L / CM</code>), Table 8 DC resistance at 75°C (<code>m·I·L·Rdc / 1,000</code>), and Table 9 AC effective impedance (<code>Ze = R·PF + XL·sin(acos(PF))</code>).</li>
+      <li><strong>Equipment Grounding Conductor:</strong> Table 250.122 base EGC selection from standard OCPD ratings (Table 240.6(A)), plus proportional circular-mil upsizing per Section 250.122(B) when phase conductors increase for voltage drop.</li>
+      <li><strong>Conduit Fill:</strong> Chapter 9 Table 1 limits (53% / 31% / 40%, or 60% nipple ≤24 in per Note 4), Note 7 rounding (≥0.8 rounds up for identical conductors), and Informational Note No. 2 Jam Ratio check (2.8–3.2 for 3 equal conductors).</li>
+    </ol>
+
+    <h2>2. Automated Testing</h2>
+    <p>
+      All calculation engines are pure TypeScript modules tested via Vitest against mathematical identities (conduit area vs. <code>π(ID/2)²</code>), Annex C max fill cross-checks (C.1 EMT, C.8 RMC, C.10 PVC Sch 40), K/CM vs. Rdc/1,000 consistency, and end-to-end EV charger / subpanel scenarios.
+    </p>
+
+    <h2>3. Known Limitations &amp; Constants Flagged for Print Verification</h2>
+    <p><strong>Table 9 Status:</strong> {table9.verificationNote}.</p>
+    <ul>
+      {meta.verificationFlags.map((flag) => <li>{flag}</li>)}
+    </ul>
+
+    <h2>4. Copyright &amp; Data Hygiene</h2>
+    <p>{meta.copyrightNotice}</p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

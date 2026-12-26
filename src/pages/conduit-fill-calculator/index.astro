@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConduitCalc from '../../components/ConduitCalc.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="Conduit Fill Calculator — EMT, PVC Sch 40 & RMC THHN (NEC Ch.9)"
+  description="Calculate same-size and mixed THHN/THWN-2 conduit fill for EMT, PVC Schedule 40, and RMC with Note 4 nipple 60% rule, Note 7 rounding, and Jam Ratio alerts."
+  canonicalPath="/conduit-fill-calculator/"
+>
+  <h1>Conduit Fill Calculator (THHN / THWN-2)</h1>
+  <p class="subtitle">
+    Supports same-size and mixed conductor bundles in EMT, PVC Schedule 40, and RMC — including 24-inch nipple 60% fill, Chapter 9 Note 7 rounding, and 3-wire Jam Ratio warnings.
+  </p>
+
+  <ConduitCalc />
+
+  <article class="prose">
+    <h2>How Conduit Fill Limits Work (NEC Chapter 9, Table 1)</h2>
+    <p>
+      Electrical raceway fill rules limit the percentage of internal cross-sectional area that insulated conductors may occupy so wires can be pulled without abrasion and dissipate heat safely. For conductors other than lead-covered types, the standard limits are <strong>53% for 1 conductor</strong>, <strong>31% for 2 conductors</strong>, and <strong>40% for 3 or more conductors</strong>.
+    </p>
+    <p>
+      One important exception is the <strong>nipple rule (Chapter 9, Note 4)</strong>: where a conduit or tubing segment between boxes, cabinets, or enclosures does not exceed 24 inches (600 mm) in length, conductors are permitted to occupy up to <strong>60%</strong> of total internal cross-sectional area, and bundling ampacity adjustment factors from 310.15(C)(1) are waived.
+    </p>
+
+    <h2>Chapter 9 Note 7 Rounding and the Jam Ratio Trap</h2>
+    <p>
+      When calculating the maximum number of identical conductors permitted in a raceway, Chapter 9 Note 7 instructs you to round <strong>up</strong> whenever the calculated decimal remainder is <strong>0.8 or greater</strong> (for example, <code>25.81 → 26 conductors</code>, whereas <code>25.79 → 25 conductors</code>). FieldAmp implements this exact rule for same-size bundles while keeping strict area checks for mixed wire bundles.
+    </p>
+    <p>
+      Even when area fill is well below 40%, pulling <strong>three identical conductors</strong> through bends introduces a mechanical wedging risk called <strong>jamming</strong>. If the ratio of conduit internal diameter <code>D</code> to single wire outer diameter <code>d</code> falls between <strong>2.8 and 3.2</strong> (Informational Note No. 2), the middle conductor can wedge between the outer two. FieldAmp calculates <code>D/d</code> automatically whenever you evaluate three same-size wires and raises an amber warning.
+    </p>
+
+    <h2>Worked Examples</h2>
+    <h3>Example 1: How many 12 AWG THHN conductors fit in 3/4" EMT?</h3>
+    <p>
+      A 3/4" EMT raceway has an internal area of <code>0.533 in²</code>, giving a 40% fill limit of <code>0.2132 in²</code>. Each 12 AWG THHN/THWN-2 conductor occupies <code>0.0133 in²</code>. Dividing <code>0.2132 / 0.0133 = 16.03</code>, which yields a maximum of <strong>16 conductors</strong> (consistent with Annex C Table C.1). Remember that putting 16 current-carrying conductors in one raceway also triggers a <strong>50% ampacity adjustment factor</strong> per Table 310.15(C)(1).
+    </p>
+    <h3>Example 2: Mixed 1/0 AWG + 4 AWG Aluminum Feeder in PVC Sch 40</h3>
+    <p>
+      Suppose a 100A subpanel requires three 1/0 AWG THHN conductors (<code>0.1855 in²</code> each) plus one 4 AWG THHN EGC (<code>0.0824 in²</code>). Total wire area is <code>0.5565 + 0.0824 = 0.6389 in²</code>. At 40% fill, you need at least <code>1.5973 in²</code> of total conduit area. Because 1-1/4" PVC Sch 40 holds only <code>1.453 in²</code>, you must select <strong>1-1/2" PVC Sch 40</strong> (<code>1.986 in²</code> total area, 32.2% fill).
+    </p>
+
+    <h2>FAQ</h2>
+    <h3>Does Equipment Grounding Conductor (EGC) count toward conduit fill?</h3>
+    <p>
+      Yes. Every insulated conductor and bare grounding conductor occupying the raceway counts toward cross-sectional area fill under Chapter 9 Table 1. Bare conductors use Table 8 dimensions, though insulated green THHN grounds (modeled here) use Table 5 dimensions.
+    </p>
+    <h3>What about compact stranded aluminum conductors?</h3>
+    <p>
+      This MVP models standard concentric stranded/solid THHN/THWN-2 outer dimensions from Chapter 9 Table 5. Compact stranded aluminum conductors (Table 5A) have smaller diameters and permit slightly more wires; verify with the manufacturer cut sheet or printed Annex C Table C.1(A)/C.10(A) when pulling compact aluminum.
+    </p>
+    <h3>Why does EMT allow slightly more wires than PVC Schedule 40 of the same trade size?</h3>
+    <p>
+      Trade size names represent nominal dimensions rather than exact internal bore. Because PVC Schedule 40 walls are thicker than thin-wall steel EMT, the inside diameter shrinks slightly at every trade size — for example, 3/4" EMT measures <code>0.824 in</code> ID (<code>0.533 in²</code>) compared to <code>0.804 in</code> ID (<code>0.508 in²</code>) for 3/4" PVC Schedule 40. That small wall-thickness difference drops maximum 12 AWG THHN capacity from 16 wires in EMT to 15 wires in PVC Schedule 40. Always verify exact raceway wall schedule (EMT vs. PVC 40 vs. PVC 80 vs. RMC) before pulling bundles near the 40% ceiling.
+    </p>
+    <h3>When do I have to derate conductors even if conduit fill passes 40%?</h3>
+    <p>
+      Area fill and thermal derating are completely separate rules. You can legally fit 16 pieces of 12 AWG THHN inside 3/4" EMT by cross-sectional area, yet as soon as more than three of those conductors carry current continuously for over 24 inches, Table 310.15(C)(1) slashes each conductor's ampacity to <strong>50% (10–20 wires)</strong> or <strong>70% (7–9 wires)</strong>. Use the <a href="/">3-in-1 FieldAmp Calculator</a> whenever packing multiple branch circuits into a single homerun conduit so ampacity derating and physical fill are checked together.
+    </p>
+  </article>
+
+  <Disclaimer />
+</BaseLayout>

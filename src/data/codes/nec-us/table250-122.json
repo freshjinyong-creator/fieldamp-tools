@@ -1,0 +1,16 @@
+{
+  "standardOcpdAmps": [15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400],
+  "egcRows": [
+    { "maxOcpdAmps": 15, "copper": "14", "aluminum": "12" },
+    { "maxOcpdAmps": 20, "copper": "12", "aluminum": "10" },
+    { "maxOcpdAmps": 60, "copper": "10", "aluminum": "8" },
+    { "maxOcpdAmps": 100, "copper": "8", "aluminum": "6" },
+    { "maxOcpdAmps": 200, "copper": "6", "aluminum": "4" },
+    { "maxOcpdAmps": 300, "copper": "4", "aluminum": "2" },
+    { "maxOcpdAmps": 400, "copper": "3", "aluminum": "1" }
+  ],
+  "smallConductorOcpdMax": {
+    "copper": { "14": 15, "12": 20, "10": 30 },
+    "aluminum": { "12": 15, "10": 25 }
+  }
+}

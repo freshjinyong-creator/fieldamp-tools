@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IntegratedCalc from '../../components/IntegratedCalc.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="Wire Size & Ampacity Calculator — NEC 310.16, Derating & 110.14(C)"
+  description="Determine minimum copper or aluminum wire size using Table 310.16, ambient temperature correction, bundling adjustment, 110.14(C) terminal caps, and 240.4(D) limits."
+  canonicalPath="/wire-size-calculator/"
+>
+  <h1>Wire Size &amp; Ampacity Calculator</h1>
+  <p class="subtitle">
+    Sizes THHN/THWN-2 conductors by combining continuous load (125%), Table 310.16 base ratings, 310.15(B)/(C) derating factors, 110.14(C) terminal temperature limits, and Table 250.122 EGC selection.
+  </p>
+
+  <IntegratedCalc defaultPreset="ev-charger-48a" />
+
+  <article class="prose">
+    <h2>The Two-Column Rule: Derate at 90°C, Terminate at 75°C</h2>
+    <p>
+      New apprentices often make one of two opposite mistakes with THHN/THWN-2 conductors: either they ignore the 90°C column completely during derating (oversizing wire unnecessarily), or they use the 90°C column directly without checking equipment terminal ratings (violating Section 110.14(C)).
+    </p>
+    <p>
+      The right method compares two separate calculations and takes the <strong>smaller</strong> value as your final usable ampacity:
+    </p>
+    <ol>
+      <li><strong>Conditions of Use (Derating):</strong> Start from the conductor's insulation temperature rating (90°C for THHN/THWN-2) and multiply by both the ambient temperature correction factor (Table 310.15(B)(1)) and the current-carrying conductor adjustment factor (Table 310.15(C)(1)).</li>
+      <li><strong>Terminal Temperature Limit (110.14(C)):</strong> Check the unmodified Table 310.16 ampacity at the lowest rated terminal in the circuit (usually 75°C for modern commercial/residential breakers and lugs, or 60°C on older/unmarked 100A-or-less equipment).</li>
+    </ol>
+
+    <h2>Worked Example: Hot Attic with 6 Current-Carrying Conductors</h2>
+    <p>
+      Suppose a 20A continuous branch circuit (<code>25A</code> required) uses 10 AWG copper THHN installed in a 42°C (108°F) attic alongside four other current-carrying wires (6 CCCs total). Starting from the 90°C column (40A): ambient factor at 41–45°C is <code>0.87</code>, and 4–6 CCC adjustment factor is <code>0.80</code>. Derated ampacity equals <code>40 × 0.87 × 0.80 = 27.84A</code>.
+    </p>
+    <p>
+      Checking the 75°C terminal cap gives 35A, so the smaller governing value is <strong>27.84A</strong> — which safely clears the 25A continuous requirement (and respects Section 240.4(D)'s 30A overcurrent limit for 10 AWG copper). Notice how checking only the 75°C column (<code>35 × 0.82 × 0.80 = 22.96A</code>) would have incorrectly failed 10 AWG.
+    </p>
+
+    <h2>Small Conductor Rules (Section 240.4(D))</h2>
+    <p>
+      Even when derated ampacity looks higher, general overcurrent protection devices cannot exceed these maximum ratings on small branch-circuit wires unless exempted by specific rules (such as motors or HVAC): <strong>14 AWG Cu = 15A</strong>, <strong>12 AWG Cu = 20A</strong>, <strong>10 AWG Cu = 30A</strong>, <strong>12 AWG Al = 15A</strong>, and <strong>10 AWG Al = 25A</strong>. FieldAmp enforces these caps automatically during conductor selection.
+    </p>
+
+    <h2>FAQ</h2>
+    <h3>Can I always use the 75°C terminal column?</h3>
+    <p>
+      Only when both the breaker/disconnect and the load equipment terminals are explicitly marked or listed for 75°C (and/or the circuit exceeds 100A or uses 1/0 AWG and larger conductors). For circuits of 100A or less with unmarked terminals, default to 60°C.
+    </p>
+    <h3>When does the neutral count as a current-carrying conductor?</h3>
+    <p>
+      A neutral conductor that carries only the unbalanced current of a standard single-phase 3-wire circuit typically does not count as a CCC. However, on 3-phase 4-wire wye feeders serving major nonlinear loads (LED drivers, servers, VFDs), the neutral must be counted. Add any extra CCCs using the "Extra CCCs in Same Conduit" input field to test worst-case derating.
+    </p>
+    <h3>Why does ambient temperature correction matter inside rooftop EMT or attics?</h3>
+    <p>
+      Table 310.16 ratings assume a baseline surrounding air temperature of <strong>30°C (86°F)</strong>. Unconditioned attics, boiler rooms, and direct-sunlight rooftop conduits routinely climb to 40–55°C (104–131°F), slowing heat dissipation away from the wire insulation. For example, at 50°C (122°F) ambient, a 60°C-rated cable drops to <code>0.58×</code> its base rating, whereas a 90°C-rated THHN/THWN-2 conductor starts at a higher base rating and drops only to <code>0.82×</code> — often saving one or two full wire gauges while staying safely within insulation thermal limits.
+    </p>
+    <h3>What happens when a single 500 kcmil conductor still falls short?</h3>
+    <p>
+      Above roughly 380A copper (or 310A aluminum at 75°C), single conductors become rigid, heavy, and difficult to pull or terminate. FieldAmp flags runs that exceed a single 500 kcmil conductor after derating so you know to evaluate parallel sets (two or more identical conductors per phase, 1/0 AWG minimum under Section 310.10(G)) or switch conductor material from aluminum to copper.
+    </p>
+  </article>
+
+  <Disclaimer />
+</BaseLayout>

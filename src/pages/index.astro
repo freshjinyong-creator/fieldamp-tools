@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IntegratedCalc from '../components/IntegratedCalc.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="FieldAmp — Wire Size, Voltage Drop & Conduit Fill Calculator (NEC Reference)"
+  description="One-flow electrical calculator combining NEC Table 310.16 ampacity derating, terminal temperature limits, Chapter 9 Table 8/9 voltage drop, and EMT/PVC/RMC conduit fill."
+  canonicalPath="/"
+>
+  <h1>FieldAmp 3-in-1 Electrical Calculator</h1>
+  <p class="subtitle">
+    Size conductors, check voltage drop, size equipment grounding conductors, and verify conduit fill in one jobsite flow — 100% local in your browser with zero server calls.
+  </p>
+
+  <IntegratedCalc defaultPreset="ev-charger-48a" />
+
+  <article class="prose">
+    <h2>Why Size Ampacity, Voltage Drop, and Conduit Fill Together?</h2>
+    <p>
+      Most online electrical calculators split wire sizing, voltage drop, and raceway fill into three isolated pages. That separation creates a classic field error: you size a copper conductor for ampacity, upsize it two gauges for a long driveway voltage drop, and forget to upsize both the equipment grounding conductor (EGC) and the conduit trade size. Under the National Electrical Code (NEC) methodology, all four steps are coupled.
+    </p>
+    <p>
+      FieldAmp links them into one continuous calculation pass. Whenever a run exceeds your chosen target voltage drop (3% recommended for branch circuits and feeders, 5% combined per NEC 210.19 and 215.2 Informational Notes), the engine automatically steps up the phase conductor size, scales the EGC proportionally per Section 250.122(B), and recalculates the total THHN/THWN-2 bundle cross-sectional area inside EMT, PVC Schedule 40, or RMC conduit.
+    </p>
+
+    <h2>Worked Example 1: 48A Hardwired EV Charger (240V, 100 ft, EMT)</h2>
+    <p>
+      A hardwired Level 2 EV charger draws 48A continuously for more than three hours. Under the 125% continuous load rule, minimum conductor ampacity and overcurrent protection must be sized at <code>48A × 1.25 = 60A</code>. With 90°C THHN copper conductors terminated on standard 75°C lugs (NEC 110.14(C)), 6 AWG copper carries 65A in the 75°C column and 75A in the 90°C column — passing the 60A requirement on a 60A breaker.
+    </p>
+    <p>
+      At the actual operating current of 48A over 100 ft one-way at 240V single-phase in steel EMT (PF = 0.99), Chapter 9 Table 9 effective impedance is <code>0.4941 Ω/kft</code>, yielding <code>VD = (2 × 48 × 100 × 0.4941) / 1,000 ≈ 4.74V (1.98%)</code>. Pairing two 6 AWG THHN phase conductors (0.0507 in² each) with a 10 AWG copper EGC from Table 250.122 (0.0211 in²) totals <code>0.1225 in²</code>, which exceeds 1/2" EMT's 40% fill limit (0.1216 in²) by a tiny margin — so FieldAmp correctly selects <strong>3/4" EMT</strong> (0.533 in² total area, 23.0% fill).
+    </p>
+
+    <h2>Worked Example 2: 100A Aluminum Subpanel Feeder (240V, 150 ft, PVC Sch 40)</h2>
+    <p>
+      For a detached garage or workshop feeder rated at 100A (non-continuous load), aluminum THHN terminated at 75°C requires <strong>1 AWG aluminum</strong> for ampacity (100A at 75°C, 115A at 90°C). However, over 150 ft one-way at 240V single-phase (PF = 0.90) in PVC Schedule 40, 1 AWG aluminum drops roughly <code>7.35V (3.06%)</code>, edging past the 3% advisory target.
+    </p>
+    <p>
+      FieldAmp bumps the phase and neutral conductors to <strong>1/0 AWG aluminum</strong> (drop falls to <code>5.98V / 2.49%</code>), applies Section 250.122(B) proportional ground upsizing from 6 AWG aluminum (26,240 CM) to <strong>4 AWG aluminum</strong> (41,740 CM, ratio <code>1.26×</code>), and places three 1/0 AWG plus one 4 AWG THHN conductors (<code>0.6389 in²</code>) into <strong>1-1/2" PVC Schedule 40</strong> (32.2% fill, comfortably under 40%).
+    </p>
+
+    <h2>Common Jobsite Mistakes This Calculator Prevents</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Common Error</th>
+            <th>Why It Happens</th>
+            <th>How FieldAmp Handles It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dividing K-factor by 1,000 instead of CM</td>
+            <td>Mixing up Table 8 K (Ω·CM/ft) with Table 8/9 Ω/1,000 ft</td>
+            <td>Separates <code>2·K·I·L / CM</code> and <code>m·I·L·Ze / 1,000</code> modes explicitly</td>
+          </tr>
+          <tr>
+            <td>Using 90°C ampacity directly on 75°C breakers</td>
+            <td>Forgetting NEC 110.14(C) terminal temperature limits</td>
+            <td>Uses 90°C only as starting point for derating, then caps at terminal rating</td>
+          </tr>
+          <tr>
+            <td>Forgetting 250.122(B) ground upsizing</td>
+            <td>Upsizing hot wires for voltage drop while keeping base EGC</td>
+            <td>Scales EGC proportionally by circular mil ratio when phase size rises</td>
+          </tr>
+          <tr>
+            <td>Ignoring Jam Ratio (2.8–3.2)</td>
+            <td>Checking only 40% area fill for 3 equal-size conductors</td>
+            <td>Computes <code>D/d</code> and emits an amber WARN inside the 2.8–3.2 wedge zone</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>Should voltage drop use 48A or 60A for a 48A EV charger?</h3>
+    <p>
+      Conductor ampacity and breaker sizing apply the 125% continuous factor (60A), because heat buildup depends on sustained rated load and terminal rating. Actual voltage drop during charging occurs at the real operating current (48A), so FieldAmp evaluates pass/fail against operating current while displaying the 125% design-load voltage drop right beside it inside the formula accordion.
+    </p>
+
+    <h3>Are the 3% and 5% voltage drop limits mandatory code?</h3>
+    <p>
+      In most jurisdictions following the model NEC, the 3% branch/feeder and 5% combined recommendations appear in Informational Notes (210.19 and 215.2), making them design guidance rather than enforceable mandates. Certain local amendments, energy codes, and EV charger specifications do enforce them, so always confirm with your AHJ.
+    </p>
+
+    <h3>Why does FieldAmp not include Spanish (ES) calculators or Latin American codes yet?</h3>
+    <p>
+      Language and electrical code are separate dimensions. Spain/Mexico/Colombia do not all use US NEC rules verbatim (for example, Mexico enforces NOM-001-SEDE-2012 in metric units, and Colombia's RETIE 2024 adopts selected NTC 2050 clauses). Translating US imperial NEC pages directly into Spanish without separating code rules creates safety hazards. Phase 1 focuses exclusively on verified US NEC reference tooling.
+    </p>
+
+    <h3>Does FieldAmp send my project data to any server?</h3>
+    <p>
+      No. All calculations execute locally in your browser using compiled TypeScript modules. Clicking Share Link encodes your current settings into the URL query string on your own device without storing anything on a backend database.
+    </p>
+  </article>
+
+  <Disclaimer />
+</BaseLayout>

@@ -1,0 +1,257 @@
+---
+import { PRESETS } from '../lib/nec/integrated';
+import en from '../i18n/en.json';
+
+interface Props {
+  defaultPreset?: 'ev-charger-48a' | 'subpanel-100a';
+}
+
+const { defaultPreset = 'ev-charger-48a' } = Astro.props;
+---
+
+<section
+  id="fieldamp-calc"
+  data-default-preset={defaultPreset}
+  aria-label="FieldAmp 3-in-1 NEC Reference Calculator"
+>
+  <div class="preset-row" role="group" aria-label="One-click jobsite presets">
+    <button
+      type="button"
+      class={`preset-btn ${defaultPreset === 'ev-charger-48a' ? 'active' : ''}`}
+      data-preset="ev-charger-48a"
+    >
+      <strong>⚡ {PRESETS['ev-charger-48a'].label}</strong>
+      <span>{PRESETS['ev-charger-48a'].description}</span>
+    </button>
+    <button
+      type="button"
+      class={`preset-btn ${defaultPreset === 'subpanel-100a' ? 'active' : ''}`}
+      data-preset="subpanel-100a"
+    >
+      <strong>🧰 {PRESETS['subpanel-100a'].label}</strong>
+      <span>{PRESETS['subpanel-100a'].description}</span>
+    </button>
+  </div>
+
+  <!-- Sticky Result Card -->
+  <div id="fa-result-card" class="result-sticky status-PASS" aria-live="polite">
+    <div class="result-top">
+      <strong style="font-size:0.9rem;color:var(--text-muted);">Live Integrated Result</strong>
+      <span id="fa-status-badge" class="status-badge PASS">✓ PASS</span>
+    </div>
+
+    <div class="result-metrics">
+      <div class="metric-box">
+        <span class="metric-label">Min Wire Size</span>
+        <span id="fa-out-wire" class="metric-value">6 AWG Cu</span>
+        <span id="fa-out-wire-sub" class="metric-sub">OCPD 60A · EGC 10 AWG</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">Voltage Drop</span>
+        <span id="fa-out-vd" class="metric-value">1.98%</span>
+        <span id="fa-out-vd-sub" class="metric-sub">4.74V (235.3V at load)</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">Min Conduit</span>
+        <span id="fa-out-conduit" class="metric-value">3/4" EMT</span>
+        <span id="fa-out-conduit-sub" class="metric-sub">23.0% fill (max 40%)</span>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" id="fa-copy-btn" class="action-btn primary">Copy Result</button>
+      <button type="button" id="fa-share-btn" class="action-btn">Share Link</button>
+    </div>
+
+    <p id="fa-error" hidden style="color:var(--fail);font-size:0.85rem;margin:8px 0 0;"></p>
+    <p class="result-note">{en.disclaimerShort}</p>
+  </div>
+
+  <!-- Formula & Assumptions Accordion -->
+  <details class="accordion">
+    <summary>
+      <span class="summary-label">▾ Formula &amp; Assumptions</span>
+      <span class="summary-meta">Step-by-step</span>
+    </summary>
+    <div id="fa-formula-breakdown" class="accordion-body">
+      <p>Adjust any input below to see exact ampacity derating, voltage drop impedance, and conduit fill area calculations.</p>
+    </div>
+  </details>
+
+  <!-- Step 1: Load & Voltage -->
+  <div class="calc-card">
+    <h3 style="margin-top:0;">1. Load, Voltage &amp; Distance</h3>
+    <div class="field-grid">
+      <div class="field">
+        <label for="fa-amps">Load Current (Amps)</label>
+        <div class="stepper">
+          <button type="button" data-step-target="fa-amps" data-step-delta="-5" aria-label="Decrease amps by 5">−</button>
+          <input id="fa-amps" type="number" inputmode="decimal" min="1" max="400" step="1" value="48" />
+          <button type="button" data-step-target="fa-amps" data-step-delta="5" aria-label="Increase amps by 5">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fa-length">One-Way Length (ft)</label>
+        <div class="stepper">
+          <button type="button" data-step-target="fa-length" data-step-delta="-10" aria-label="Decrease length by 10 ft">−</button>
+          <input id="fa-length" type="number" inputmode="decimal" min="0" max="5000" step="5" value="100" />
+          <button type="button" data-step-target="fa-length" data-step-delta="10" aria-label="Increase length by 10 ft">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:14px;">
+      <span class="field-label">System Voltage</span>
+      <div class="chip-row">
+        <button type="button" class="chip" data-chip-group="voltage" data-value="120">120V</button>
+        <button type="button" class="chip" data-chip-group="voltage" data-value="208">208V</button>
+        <button type="button" class="chip active" data-chip-group="voltage" data-value="240">240V</button>
+        <button type="button" class="chip" data-chip-group="voltage" data-value="277">277V</button>
+        <button type="button" class="chip" data-chip-group="voltage" data-value="480">480V</button>
+        <input id="fa-voltage" type="number" inputmode="decimal" min="1" max="2000" value="240" aria-label="Custom voltage" style="max-width:110px;" />
+      </div>
+    </div>
+
+    <div class="field-grid" style="margin-top:14px;">
+      <div class="field">
+        <span class="field-label">Phase / System</span>
+        <div class="chip-row">
+          <button type="button" class="chip" data-chip-group="phase" data-value="dc">DC</button>
+          <button type="button" class="chip active" data-chip-group="phase" data-value="1ph">1-Phase</button>
+          <button type="button" class="chip" data-chip-group="phase" data-value="3ph">3-Phase</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Max Target Drop</span>
+        <div class="chip-row">
+          <button type="button" class="chip" data-chip-group="maxvd" data-value="2">2%</button>
+          <button type="button" class="chip active" data-chip-group="maxvd" data-value="3">3% Rec</button>
+          <button type="button" class="chip" data-chip-group="maxvd" data-value="5">5%</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="check-row">
+      <label class="check-label">
+        <input id="fa-cont" type="checkbox" checked />
+        Continuous Load (125% rule)
+      </label>
+      <label class="check-label">
+        <input id="fa-nipple" type="checkbox" />
+        Nipple ≤ 24 in (60% fill, no CCC derate)
+      </label>
+    </div>
+  </div>
+
+  <!-- Step 2: Conductor, Terminals & Derating -->
+  <div class="calc-card">
+    <h3 style="margin-top:0;">2. Conductor, Derating &amp; Voltage Drop Method</h3>
+    <div class="field-grid">
+      <div class="field">
+        <span class="field-label">Conductor Material</span>
+        <div class="chip-row">
+          <button type="button" class="chip active" data-chip-group="material" data-value="copper">Copper</button>
+          <button type="button" class="chip" data-chip-group="material" data-value="aluminum">Aluminum</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Terminal Temp Rating (110.14(C))</span>
+        <div class="chip-row">
+          <button type="button" class="chip" data-chip-group="terminal" data-value="60">60°C</button>
+          <button type="button" class="chip active" data-chip-group="terminal" data-value="75">75°C</button>
+          <button type="button" class="chip" data-chip-group="terminal" data-value="90">90°C</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fa-ins">Insulation Temp (THHN = 90°C)</label>
+        <select id="fa-ins">
+          <option value="60">60°C (TW / UF)</option>
+          <option value="75">75°C (THWN / XHHW)</option>
+          <option value="90" selected>90°C (THHN / THWN-2)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fa-ambient">Ambient Temp (°C, base 30°C)</label>
+        <input id="fa-ambient" type="number" inputmode="decimal" min="-40" max="85" step="1" value="30" />
+      </div>
+
+      <div class="field">
+        <label for="fa-method">Voltage Drop Formula</label>
+        <select id="fa-method">
+          <option value="table9-ac" selected>Ch.9 Table 9 AC Impedance (Ze/1000)</option>
+          <option value="table8-dc">Ch.9 Table 8 DC Resistance (Rdc/1000)</option>
+          <option value="table8-k">Table 8 K-Factor Approx (K×I×L / CM)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fa-pf">Power Factor (PF, Table 9)</label>
+        <input id="fa-pf" type="number" inputmode="decimal" min="0.1" max="1" step="0.01" value="0.99" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Raceway & Bundle -->
+  <div class="calc-card">
+    <h3 style="margin-top:0;">3. Raceway &amp; Wire Bundle (Ch.9 Table 1/4/5)</h3>
+    <div class="field-grid">
+      <div class="field">
+        <label for="fa-raceway">Conduit Type</label>
+        <select id="fa-raceway">
+          <option value="EMT" selected>EMT (Electrical Metallic Tubing)</option>
+          <option value="PVC40">PVC Schedule 40</option>
+          <option value="RMC">RMC (Rigid Metal Conduit)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fa-csize">Conduit Trade Size</label>
+        <select id="fa-csize">
+          <option value="auto" selected>Auto (Smallest Passing Size)</option>
+          <option value="1/2">1/2"</option>
+          <option value="3/4">3/4"</option>
+          <option value="1">1"</option>
+          <option value="1-1/4">1-1/4"</option>
+          <option value="1-1/2">1-1/2"</option>
+          <option value="2">2"</option>
+          <option value="2-1/2">2-1/2"</option>
+          <option value="3">3"</option>
+          <option value="3-1/2">3-1/2"</option>
+          <option value="4">4"</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fa-hot">Ungrounded (Hot) Conductors</label>
+        <input id="fa-hot" type="number" inputmode="numeric" min="1" max="12" step="1" value="2" />
+      </div>
+
+      <div class="field">
+        <label for="fa-xccc">Extra CCCs in Same Conduit</label>
+        <input id="fa-xccc" type="number" inputmode="numeric" min="0" max="40" step="1" value="0" />
+      </div>
+    </div>
+
+    <div class="check-row">
+      <label class="check-label">
+        <input id="fa-neu" type="checkbox" />
+        Include Neutral
+      </label>
+      <label class="check-label">
+        <input id="fa-egc" type="checkbox" checked />
+        Include Ground (EGC Table 250.122)
+      </label>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initIntegratedCalc } from '../scripts/integratedClient';
+  const root = document.getElementById('fieldamp-calc');
+  if (root) initIntegratedCalc(root);
+</script>

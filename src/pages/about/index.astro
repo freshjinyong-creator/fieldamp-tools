@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="About FieldAmp — Independent Electrical Reference Calculators"
+  description="About FieldAmp, our engineering focus on transparent formulas and local browser execution, and our independence from NFPA."
+  canonicalPath="/about/"
+>
+  <article class="prose">
+    <h1>About FieldAmp</h1>
+    <p>
+      FieldAmp is an independent collection of fast, mobile-first electrical reference calculators built for jobsite estimation and learning. Our tools run 100% locally in your browser with dark-mode defaults, large touch targets, step-by-step formula disclosures, and one-tap result sharing.
+    </p>
+    <h2>Scope &amp; Editorial Transparency</h2>
+    <p>
+      FieldAmp is not affiliated with, endorsed by, or sponsored by the National Fire Protection Association (NFPA) or Southwire. Reference calculations are provided strictly as estimation aids and are <strong>not reviewed or stamped by a licensed Professional Engineer (PE) or Master Electrician</strong>. Always verify final installations with a licensed electrician, the applicable NEC edition adopted in your jurisdiction, and your local Authority Having Jurisdiction (AHJ).
+    </p>
+    <p>
+      Read our <a href="/methodology/">Methodology &amp; Verification Notes</a> for full details on formulas, assumptions, and constants flagged for printed codebook cross-checking.
+    </p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

@@ -1,0 +1,26 @@
+{
+  "referenceTempC": 75,
+  "baselinePowerFactor": 0.85,
+  "notes": "Ohms to neutral per 1,000 ft for 600V, 3-phase, 60 Hz, 3 single conductors in conduit.",
+  "verificationNote": "350 kcmil Table 9 XL interpolated pending print NFPA NEC Table 9 verification",
+  "conductors": [
+    { "size": "14", "xlPvcAl": 0.058, "xlSteel": 0.073, "rCu": { "pvc": 3.1, "aluminum": 3.1, "steel": 3.1 }, "rAl": { "pvc": null, "aluminum": null, "steel": null } },
+    { "size": "12", "xlPvcAl": 0.054, "xlSteel": 0.068, "rCu": { "pvc": 2.0, "aluminum": 2.0, "steel": 2.0 }, "rAl": { "pvc": 3.2, "aluminum": 3.2, "steel": 3.2 } },
+    { "size": "10", "xlPvcAl": 0.050, "xlSteel": 0.063, "rCu": { "pvc": 1.2, "aluminum": 1.2, "steel": 1.2 }, "rAl": { "pvc": 2.0, "aluminum": 2.0, "steel": 2.0 } },
+    { "size": "8", "xlPvcAl": 0.052, "xlSteel": 0.065, "rCu": { "pvc": 0.78, "aluminum": 0.78, "steel": 0.78 }, "rAl": { "pvc": 1.3, "aluminum": 1.3, "steel": 1.3 } },
+    { "size": "6", "xlPvcAl": 0.051, "xlSteel": 0.064, "rCu": { "pvc": 0.49, "aluminum": 0.49, "steel": 0.49 }, "rAl": { "pvc": 0.81, "aluminum": 0.81, "steel": 0.81 } },
+    { "size": "4", "xlPvcAl": 0.048, "xlSteel": 0.060, "rCu": { "pvc": 0.31, "aluminum": 0.31, "steel": 0.31 }, "rAl": { "pvc": 0.51, "aluminum": 0.51, "steel": 0.51 } },
+    { "size": "3", "xlPvcAl": 0.047, "xlSteel": 0.059, "rCu": { "pvc": 0.25, "aluminum": 0.25, "steel": 0.25 }, "rAl": { "pvc": 0.40, "aluminum": 0.41, "steel": 0.40 } },
+    { "size": "2", "xlPvcAl": 0.045, "xlSteel": 0.057, "rCu": { "pvc": 0.19, "aluminum": 0.20, "steel": 0.20 }, "rAl": { "pvc": 0.32, "aluminum": 0.32, "steel": 0.32 } },
+    { "size": "1", "xlPvcAl": 0.046, "xlSteel": 0.057, "rCu": { "pvc": 0.15, "aluminum": 0.16, "steel": 0.16 }, "rAl": { "pvc": 0.25, "aluminum": 0.26, "steel": 0.25 } },
+    { "size": "1/0", "xlPvcAl": 0.044, "xlSteel": 0.055, "rCu": { "pvc": 0.12, "aluminum": 0.13, "steel": 0.12 }, "rAl": { "pvc": 0.20, "aluminum": 0.21, "steel": 0.20 } },
+    { "size": "2/0", "xlPvcAl": 0.043, "xlSteel": 0.054, "rCu": { "pvc": 0.10, "aluminum": 0.10, "steel": 0.10 }, "rAl": { "pvc": 0.16, "aluminum": 0.16, "steel": 0.16 } },
+    { "size": "3/0", "xlPvcAl": 0.042, "xlSteel": 0.052, "rCu": { "pvc": 0.077, "aluminum": 0.082, "steel": 0.079 }, "rAl": { "pvc": 0.13, "aluminum": 0.13, "steel": 0.13 } },
+    { "size": "4/0", "xlPvcAl": 0.041, "xlSteel": 0.051, "rCu": { "pvc": 0.062, "aluminum": 0.067, "steel": 0.063 }, "rAl": { "pvc": 0.10, "aluminum": 0.11, "steel": 0.10 } },
+    { "size": "250", "xlPvcAl": 0.041, "xlSteel": 0.052, "rCu": { "pvc": 0.052, "aluminum": 0.057, "steel": 0.054 }, "rAl": { "pvc": 0.085, "aluminum": 0.090, "steel": 0.086 } },
+    { "size": "300", "xlPvcAl": 0.041, "xlSteel": 0.051, "rCu": { "pvc": 0.044, "aluminum": 0.049, "steel": 0.045 }, "rAl": { "pvc": 0.071, "aluminum": 0.076, "steel": 0.072 } },
+    { "size": "350", "xlPvcAl": 0.040, "xlSteel": 0.050, "rCu": { "pvc": 0.038, "aluminum": 0.043, "steel": 0.039 }, "rAl": { "pvc": 0.061, "aluminum": 0.066, "steel": 0.063 } },
+    { "size": "400", "xlPvcAl": 0.040, "xlSteel": 0.049, "rCu": { "pvc": 0.033, "aluminum": 0.038, "steel": 0.035 }, "rAl": { "pvc": 0.054, "aluminum": 0.059, "steel": 0.055 } },
+    { "size": "500", "xlPvcAl": 0.039, "xlSteel": 0.048, "rCu": { "pvc": 0.027, "aluminum": 0.032, "steel": 0.029 }, "rAl": { "pvc": 0.043, "aluminum": 0.048, "steel": 0.045 } }
+  ]
+}
