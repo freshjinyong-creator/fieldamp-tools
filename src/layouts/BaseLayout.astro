@@ -6,16 +6,21 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  lang?: 'en' | 'es';
 }
 
-const { title, description, canonicalPath = '/' } = Astro.props;
+const { title, description, canonicalPath = '/', lang = 'en' } = Astro.props;
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://tools.techcapitallab.com';
 const normalizedPath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
 const canonicalUrl = `${site}${normalizedPath}`;
+const footerDisclaimer =
+  lang === 'es'
+    ? 'Solo referencia estimada — verifique el diseño final con un electricista con licencia, la edición del NEC adoptada y la autoridad local (AHJ).'
+    : en.disclaimerShort;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,6 +31,7 @@ const canonicalUrl = `${site}${normalizedPath}`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
     <meta name="theme-color" content="#0F172A" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
@@ -77,17 +83,29 @@ const canonicalUrl = `${site}${normalizedPath}`;
 
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-links">
+        <div class="footer-links" aria-label="Guides">
           <a href="/guides/ev-charger-48a-wiring/">48A EV Guide</a>
-          <a href="/guides/100a-subpanel-feeder-sizing/">100A Subpanel Guide</a>
-          <a href="/guides/nec-voltage-drop-formula-table-8-vs-9/">Table 8 vs 9 Guide</a>
+          <a href="/guides/48a-ev-charger-wire-size-150-ft/">48A EV 150 ft</a>
+          <a href="/guides/conduit-size-for-6-awg-thhn-ev-charger/">6 AWG EV Conduit</a>
+          <a href="/guides/100a-subpanel-feeder-sizing/">100A Subpanel</a>
+          <a href="/guides/100-amp-subpanel-wire-size-200-ft/">100A 200 ft</a>
+          <a href="/guides/aluminum-wire-size-200-amp-service-150-ft/">200A Al 150 ft</a>
+          <a href="/guides/voltage-drop-calculator-240v-60-amp/">240V 60A VD</a>
+          <a href="/guides/nec-voltage-drop-formula-table-8-vs-9/">Table 8 vs 9</a>
+          <a href="/guides/wire-size-derating-nec-310-16/">NEC 310.16 Derating</a>
+          <a href="/guides/how-many-12-awg-thhn-in-3-4-emt/">12 AWG in 3/4" EMT</a>
+          <a href="/guides/3-4-emt-conduit-fill-chart-thhn/">3/4" EMT Fill Chart</a>
+          <a href="/guides/calculadora-caida-de-tension-awg/">Caída de Tensión (ES)</a>
+          <a href="/guides/cuantos-cables-12-awg-en-emt-3-4/">12 AWG EMT 3/4" (ES)</a>
+        </div>
+        <div class="footer-links" aria-label="Site">
           <a href="/methodology/">Methodology</a>
           <a href="/about/">About</a>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms</a>
           <a href="/contact/">Contact</a>
         </div>
-        <p>{en.disclaimerShort}</p>
+        <p>{footerDisclaimer}</p>
         <p>&copy; {new Date().getFullYear()} FieldAmp. Not affiliated with NFPA.</p>
       </div>
     </footer>

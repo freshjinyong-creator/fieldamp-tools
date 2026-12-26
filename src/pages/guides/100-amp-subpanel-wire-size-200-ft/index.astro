@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="What Size Wire for a 100 Amp Subpanel 200 ft Away? (Cu vs Al)"
+  description="Exact 200 ft 100A subpanel feeder sizing at 240V: 1 AWG copper vs 2/0 AWG aluminum, voltage drop at 65A/80A/100A demand, 250.122(B) ground upsizing, and PVC fill."
+  canonicalPath="/guides/100-amp-subpanel-wire-size-200-ft/"
+>
+  <article class="prose">
+    <h1>What Size Wire for a 100 Amp Subpanel 200 ft Away?</h1>
+    <p class="subtitle">Why minimum 75&deg;C ampacity wire drops over 4% at 200 feet — and exact copper vs. aluminum conductor, ground, and PVC conduit sizes by real demand load.</p>
+    <p><a href="/?preset=subpanel-100a">&rarr; Open the 100A Subpanel preset in the 3-in-1 calculator</a></p>
+
+    <h2>Direct Answer (Full 100A Load at 200 ft, &le;3% Target)</h2>
+    <p>
+      For a 240V single-phase, 4-wire feeder (2 hots, 1 neutral, 1 EGC) pulled 200 ft one-way in PVC Schedule 40 at a full <strong>100A load</strong> (<code>PF = 0.90</code>, Table 9 AC impedance):
+    </p>
+    <ul>
+      <li><strong>Aluminum:</strong> <strong>2/0 AWG Al THHN/THWN-2</strong> (6.51V / <strong>2.71%</strong> drop) + <strong>4 AWG Al EGC</strong> (upsized per Section 250.122(B)) in <strong>1-1/2" PVC Sch 40</strong> (37.7% fill) or <strong>2" PVC Sch 40</strong> (22.8% fill for easier pulling).</li>
+      <li><strong>Copper:</strong> <strong>1 AWG Cu THHN/THWN-2</strong> (6.20V / <strong>2.58%</strong> drop) + <strong>4 AWG Cu EGC</strong> (conservatively upsized per 250.122(B)) in <strong>1-1/4" PVC Sch 40</strong> (37.9% fill) or <strong>1-1/2" PVC Sch 40</strong> (27.7% fill).</li>
+    </ul>
+    <p>
+      Do <em>not</em> use minimum ampacity conductors (3 AWG Cu or 1 AWG Al) for a full 100A load at 200 ft if you care about voltage stability — both drop more than 4% before accounting for downstream branch circuits.
+    </p>
+
+    <h2>1. Full 100A Load: Side-by-Side Candidate Comparison (200 ft)</h2>
+    <p>
+      Base ampacity at 75&deg;C terminals (NEC Table 310.16 and 110.14(C)) only checks heat limits. Distance governs conductor choice at 200 ft:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Material &amp; Gauge</th><th>75&deg;C Ampacity</th><th>PVC Sch 40 (PF 0.90)</th><th>Steel EMT (PF 0.90)</th><th>Table 8 DC (Unity)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>3 AWG Copper</td><td>100A</td><td>9.82V (4.09%)</td><td>10.03V (4.18%)</td><td>9.80V (4.08%)</td></tr>
+          <tr><td>2 AWG Copper</td><td>115A</td><td>7.62V (3.18%)</td><td>8.19V (3.41%)</td><td>7.76V (3.23%)</td></tr>
+          <tr><td><strong>1 AWG Copper</strong></td><td>130A</td><td><strong>6.20V (2.58%)</strong></td><td><strong>6.75V (2.81%)</strong></td><td>6.16V (2.57%)</td></tr>
+          <tr><td>1/0 AWG Copper</td><td>150A</td><td>5.09V (2.12%)</td><td>5.28V (2.20%)</td><td>4.88V (2.03%)</td></tr>
+          <tr><td>1 AWG Aluminum</td><td>100A</td><td>9.80V (4.08%)</td><td>9.99V (4.16%)</td><td>10.12V (4.22%)</td></tr>
+          <tr><td>1/0 AWG Aluminum</td><td>120A</td><td>7.97V (3.32%)</td><td>8.16V (3.40%)</td><td>8.04V (3.35%)</td></tr>
+          <tr><td><strong>2/0 AWG Aluminum</strong></td><td>135A</td><td><strong>6.51V (2.71%)</strong></td><td><strong>6.70V (2.79%)</strong></td><td>6.36V (2.65%)</td></tr>
+          <tr><td>3/0 AWG Aluminum</td><td>155A</td><td>5.41V (2.26%)</td><td>5.59V (2.33%)</td><td>5.04V (2.10%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Notice how steel EMT increases inductive reactance (<code>XL</code>), adding roughly 0.2V–0.6V on larger gauges compared with PVC Schedule 40. For example, 2 AWG copper drops 3.18% in PVC but 3.41% in steel EMT at 100A, <code>PF = 0.90</code>.
+    </p>
+
+    <h2>2. Sizing by Actual Demand Load (65A vs. 80A vs. 100A)</h2>
+    <p>
+      A detached workshop or barn rarely draws 100A simultaneously. Calculating your actual Article 220 demand load before trenching can save a full conductor gauge and a conduit trade size. All rows below assume 200 ft one-way, 240V single-phase, 4-wire THHN/THWN-2 in PVC Sch 40, <code>PF = 0.90</code>, and &le;3% target drop:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Design Load</th><th>Copper (VD %)</th><th>Cu EGC*</th><th>Cu PVC40</th><th>Aluminum (VD %)</th><th>Al EGC*</th><th>Al PVC40</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>65A non-cont.</td><td>3 AWG (2.66%)</td><td>4 AWG Cu</td><td>1-1/4" (25.8%)</td><td>1 AWG (2.65%)</td><td>3 AWG Al</td><td>1-1/4" (38.9%)</td></tr>
+          <tr><td>80A non-cont.</td><td>2 AWG (2.54%)</td><td>4 AWG Cu</td><td>1-1/4" (29.6%)</td><td>1/0 AWG (2.66%)</td><td>3 AWG Al</td><td>1-1/2" (32.9%)</td></tr>
+          <tr><td>100A non-cont.</td><td>1 AWG (2.58%)</td><td>4 AWG Cu</td><td>1-1/4" (37.9%)</td><td>2/0 AWG (2.71%)</td><td>4 AWG Al</td><td>1-1/2" (37.7%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      *When phase wires are upsized strictly for voltage drop on a 65A–100A feeder, NEC Section 250.122(B) scales the equipment grounding conductor in the same circular-mil ratio. Notice why a 65A/80A feeder upsized from 4 AWG Al to 1 AWG Al (ratio <code>2.005&times;</code>) jumps to a 3 AWG Al ground when keeping a 70A/80A base OCPD — always enter your <em>actual installed breaker size</em> in the <a href="/wire-size-calculator/">Wire Size Calculator</a> so the Table 250.122 baseline matches your panel.
+    </p>
+
+    <h2>3. Exact Section 250.122(B) Ground Upsizing Math (100A Breaker)</h2>
+    <ul>
+      <li><strong>Aluminum (1 AWG &rarr; 2/0 AWG):</strong> Base EGC for a 100A breaker is 6 AWG Al (26,240 CM). Ratio = <code>133,100 / 83,690 = 1.590&times;</code>. Required ground = <code>26,240 &times; 1.590 = 41,732 CM</code>, which stays just below <strong>4 AWG Al</strong> (41,740 CM).</li>
+      <li><strong>Copper (3 AWG &rarr; 1 AWG):</strong> Base EGC is 8 AWG Cu (16,510 CM). Ratio = <code>83,690 / 52,620 = 1.590&times;</code>. Required ground = <code>16,510 &times; 1.590 = 26,258 CM</code> — <strong>18 CM above 6 AWG Cu</strong> (26,240 CM). FieldAmp conservatively reports <strong>4 AWG Cu</strong>; confirm with your AHJ before installing 6 AWG Cu.</li>
+    </ul>
+
+    <h2>4. Pullability Check: 1-1/2" vs. 2" PVC Schedule 40</h2>
+    <p>
+      Three 2/0 AWG plus one 4 AWG THHN/THWN-2 conductors occupy <code>0.7493 in&sup2;</code>. That passes inside 1-1/2" PVC Sch 40 at <strong>37.7% fill</strong> (40% cap is 0.7944 in&sup2;), leaving very little slack across 200 ft with sweeps and cold weather stiffness. Upgrading the trench conduit to <strong>2" PVC Sch 40 (22.8% fill)</strong> costs far less than fighting a stuck pull or pulling a second circuit later. Likewise, 3&times;1 AWG + 1&times;4 AWG copper (<code>0.5510 in&sup2;</code>) sits at 37.9% in 1-1/4" PVC40 vs. <strong>27.7% in 1-1/2" PVC40</strong>.
+    </p>
+
+    <h2>FAQ</h2>
+    <h3>Can I use 2 AWG aluminum with the 83% dwelling rule for a 100A subpanel?</h3>
+    <p>
+      No. The residential 83% allowance in NEC 310.12 applies only to services and feeders supplying the <em>entire load</em> of a single-family dwelling — not a standard detached subpanel feeder. Even if it applied for ampacity, 2 AWG Al would drop far more than 4% at 200 ft.
+    </p>
+    <h3>Is 1/0 AWG aluminum acceptable at 200 ft for a 100A subpanel?</h3>
+    <p>
+      Code permits it thermally (120A at 75&deg;C) because 3% voltage drop is an Informational Note recommendation. At full 100A load it drops <strong>7.97V (3.32%)</strong> in PVC; at an actual 80A demand load it drops <strong>6.37V (2.66%)</strong> and meets 3%.
+    </p>
+    <h3>Do I need wet-rated wire in underground PVC conduit?</h3>
+    <p>
+      Yes. All underground raceways are classified as wet locations, so use dual-rated <strong>THHN/THWN-2</strong> or XHHW-2 rather than indoor-only THHN, and verify burial depths (Table 300.5) with your AHJ. For general 100–200 ft subpanel wiring and grounding electrode rules, read our <a href="/guides/100a-subpanel-feeder-sizing/">100A Subpanel Feeder Overview</a>.
+    </p>
+    <h3>What if I run copper and aluminum quotes side by side?</h3>
+    <p>
+      Use the <a href="/voltage-drop-calculator/">Voltage Drop Calculator</a> to swap materials, then check terminal lug range on your 100A subpanel — many compact 100A panels do not accept 2/0 Al lugs without installing a 125A/200A-frame panel or UL-listed reducer pins.
+    </p>
+
+    <p><strong>Reference sources:</strong> NEC 2023 methodology (Tables 310.16, 250.122, Chapter 9 Tables 1, 4, 5, 8, 9; Sections 110.14(C), 215.2(A), 250.122(B), 310.12). FieldAmp models concentric THHN/THWN-2 dimensions (Table 5); verify compact stranded aluminum (Table 5A) with manufacturer sheets. See <a href="/methodology/">Methodology</a>.</p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

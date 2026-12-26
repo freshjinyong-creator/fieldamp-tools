@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="240V 60 Amp Voltage Drop Chart & Calculator Guide (50–300 ft)"
+  description="Exact Table 9 AC voltage drop table for 60A at 240V single-phase in EMT (copper 6 AWG–1/0, aluminum 4 AWG–2/0) from 50 to 300 ft, plus 48A vs 60A EV trap."
+  canonicalPath="/guides/voltage-drop-calculator-240v-60-amp/"
+>
+  <article class="prose">
+    <h1>240V 60 Amp Voltage Drop Chart &amp; Calculator Guide</h1>
+    <p class="subtitle">Engine-verified copper and aluminum voltage drop values from 50 ft to 300 ft — plus the #1 mistake EV installers make when entering 60 amps.</p>
+    <p><a href="/voltage-drop-calculator/">&rarr; Run your exact footage and power factor in the Voltage Drop Calculator</a></p>
+
+    <h2>1. 240V 60A Copper Voltage Drop Chart (Steel EMT, PF = 0.90)</h2>
+    <p>
+      Values below are calculated with FieldAmp's Chapter 9 Table 9 AC effective impedance formula (<code>Ze = R&times;PF + XL&times;sin(acos(PF))</code>, 60 Hz, 75&deg;C, <code>VD = 2&times;I&times;L&times;Ze / 1,000</code>) for a true <strong>60A single-phase load</strong> in steel EMT. Bold entries mark the smallest gauge staying at or below the 3% advisory target (7.20V on 240V):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>One-Way</th><th>6 AWG Cu</th><th>4 AWG Cu</th><th>3 AWG Cu</th><th>2 AWG Cu</th><th>1 AWG Cu</th><th>1/0 AWG Cu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>50 ft</td><td><strong>2.81V (1.17%)</strong></td><td>1.83V (0.76%)</td><td>1.50V (0.63%)</td><td>1.23V (0.51%)</td><td>1.01V (0.42%)</td><td>0.79V (0.33%)</td></tr>
+          <tr><td>100 ft</td><td><strong>5.63V (2.34%)</strong></td><td>3.66V (1.53%)</td><td>3.01V (1.25%)</td><td>2.46V (1.02%)</td><td>2.03V (0.84%)</td><td>1.58V (0.66%)</td></tr>
+          <tr><td>150 ft</td><td>8.44V (3.52%)</td><td><strong>5.49V (2.29%)</strong></td><td>4.51V (1.88%)</td><td>3.69V (1.54%)</td><td>3.04V (1.27%)</td><td>2.38V (0.99%)</td></tr>
+          <tr><td>200 ft</td><td>11.25V (4.69%)</td><td>7.32V (3.05%)</td><td><strong>6.02V (2.51%)</strong></td><td>4.92V (2.05%)</td><td>4.05V (1.69%)</td><td>3.17V (1.32%)</td></tr>
+          <tr><td>250 ft</td><td>14.07V (5.86%)</td><td>9.15V (3.81%)</td><td>7.52V (3.13%)</td><td><strong>6.15V (2.56%)</strong></td><td>5.07V (2.11%)</td><td>3.96V (1.65%)</td></tr>
+          <tr><td>300 ft</td><td>16.88V (7.03%)</td><td>10.99V (4.58%)</td><td>9.03V (3.76%)</td><td>7.37V (3.07%)</td><td><strong>6.08V (2.53%)</strong></td><td>4.75V (1.98%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. 240V 60A Aluminum Voltage Drop Chart (Steel EMT, PF = 0.90)</h2>
+    <p>
+      For a 60A aluminum feeder or shop circuit on 75&deg;C terminals, minimum base ampacity is <strong>4 AWG Al</strong> (65A at 75&deg;C). Note that PVC Schedule 40 produces slightly lower drops on larger gauges because inductive reactance drops without steel raceway magnetization:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>One-Way</th><th>4 AWG Al</th><th>3 AWG Al</th><th>2 AWG Al</th><th>1 AWG Al</th><th>1/0 AWG Al</th><th>2/0 AWG Al</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>50 ft</td><td><strong>2.91V (1.21%)</strong></td><td>2.31V (0.96%)</td><td>1.88V (0.78%)</td><td>1.50V (0.62%)</td><td>1.22V (0.51%)</td><td>1.01V (0.42%)</td></tr>
+          <tr><td>100 ft</td><td><strong>5.82V (2.43%)</strong></td><td>4.63V (1.93%)</td><td>3.75V (1.56%)</td><td>3.00V (1.25%)</td><td>2.45V (1.02%)</td><td>2.01V (0.84%)</td></tr>
+          <tr><td>150 ft</td><td>8.73V (3.64%)</td><td><strong>6.94V (2.89%)</strong></td><td>5.63V (2.35%)</td><td>4.50V (1.87%)</td><td>3.67V (1.53%)</td><td>3.02V (1.26%)</td></tr>
+          <tr><td>200 ft</td><td>11.64V (4.85%)</td><td>9.26V (3.86%)</td><td>7.51V (3.13%)</td><td><strong>6.00V (2.50%)</strong></td><td>4.90V (2.04%)</td><td>4.02V (1.68%)</td></tr>
+          <tr><td>250 ft</td><td>14.55V (6.06%)</td><td>11.57V (4.82%)</td><td>9.39V (3.91%)</td><td>7.50V (3.12%)</td><td><strong>6.12V (2.55%)</strong></td><td>5.03V (2.09%)</td></tr>
+          <tr><td>300 ft</td><td>17.47V (7.28%)</td><td>13.89V (5.79%)</td><td>11.26V (4.69%)</td><td>8.99V (3.75%)</td><td>7.34V (3.06%)</td><td><strong>6.03V (2.51%)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Critical Trap: 60A Breaker vs. 48A Continuous EV Load</h2>
+    <p>
+      Many searches for "240V 60 amp voltage drop" actually describe a <strong>48A EV charger</strong> protected by a 60A breaker. Under standard engineering practice, size breakers and wire ampacity at 125% (60A), but evaluate <strong>voltage drop at actual operating load (48A)</strong> unless manufacturer instructions say otherwise. Putting 60A into a voltage drop calculator adds 25% more apparent drop:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>150 ft Cu in EMT (PF 0.99)</th><th>Table 9 AC</th><th>Table 8 DC</th><th>Table 8 K/CM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>6 AWG Cu @ 60A</td><td>8.89V (3.71%)</td><td>8.84V (3.68%)</td><td>8.85V (3.69%)</td></tr>
+          <tr><td>4 AWG Cu @ 60A</td><td>5.68V (2.37%)</td><td>5.54V (2.31%)</td><td>5.56V (2.32%)</td></tr>
+          <tr><td>3 AWG Cu @ 60A</td><td>4.60V (1.92%)</td><td>4.41V (1.84%)</td><td>4.41V (1.84%)</td></tr>
+          <tr><td>2 AWG Cu @ 60A</td><td>3.71V (1.55%)</td><td>3.49V (1.46%)</td><td>3.50V (1.46%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Compare 6 AWG Cu at 150 ft (<code>PF = 0.99</code>): at 60A it shows <strong>8.89V (3.71%)</strong>, triggering an upsize to 4 AWG Cu. At the true 48A charging draw, it drops <strong>7.12V (2.96%)</strong> — see our <a href="/guides/48a-ev-charger-wire-size-150-ft/">48A EV Charger 150 ft Guide</a> for full EGC and conduit implications.
+    </p>
+
+    <h2>4. Don't Forget Proportional Ground Upsizing &amp; Formula Units</h2>
+    <p>
+      When you upsize a 60A circuit's ungrounded wire for voltage drop (for example, 6 AWG Cu to 4 AWG Cu at 150 ft), NEC Section 250.122(B) requires scaling the 10 AWG copper EGC in the same circular-mil ratio. And if checking manually with the K-factor shortcut (<code>K = 12.9</code> Cu, <code>21.2</code> Al), always divide by <strong>Circular Mils (CM)</strong> — never by 1,000. Our <a href="/guides/nec-voltage-drop-formula-table-8-vs-9/">Table 8 vs. Table 9 Guide</a> walks through the 500&times; denominator error in detail.
+    </p>
+
+    <h2>FAQ</h2>
+    <h3>Is 3% voltage drop strictly mandatory for a 60A feeder?</h3>
+    <p>
+      Under general NEC Articles 210.19 and 215.2 Informational Notes, 3% for a single branch circuit or feeder (and 5% combined) are advisory recommendations — not universal inspection failures. Specific loads, equipment manuals, or state energy codes may impose stricter caps.
+    </p>
+    <h3>Why is 4 AWG copper just over 3% at 200 ft (3.05%)?</h3>
+    <p>
+      At 60A, <code>PF = 0.90</code> in steel EMT, 4 AWG Cu produces <code>7.32V</code> drop vs. the 7.20V (3%) mark — only 0.12V over. In PVC Schedule 40 or at unity power factor, drop sits slightly lower; check your exact conduit material in the calculator.
+    </p>
+    <h3>How can I view this guide in Spanish?</h3>
+    <p>
+      See our Spanish reference page <a href="/guides/calculadora-caida-de-tension-awg/">Calculadora de Caída de Tensión en Calibre AWG</a>.
+    </p>
+
+    <p><strong>Reference sources:</strong> NEC 2023 methodology (Chapter 9 Tables 8 and 9; Sections 210.19(A), 215.2(A), 250.122(B)). See <a href="/methodology/">Methodology &amp; Verification Notes</a>.</p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  lang="es"
+  title="Calculadora de Caída de Tensión en Calibre AWG (Guía NEC)"
+  description="Guía práctica de caída de tensión según la metodología del NEC (Tablas 8 y 9 del Capítulo 9): fórmulas en cobre y aluminio, ejemplos de 120V/240V y glosario AWG."
+  canonicalPath="/guides/calculadora-caida-de-tension-awg/"
+>
+  <article class="prose">
+    <h1>Calculadora de Caída de Tensión en Calibre AWG</h1>
+    <p class="subtitle">Cómo calcular la caída de tensión (voltage drop) con la metodología del NEC, evitar el error de dividir por 1,000 en lugar de Circular Mils y elegir el calibre adecuado.</p>
+    <p><a href="/voltage-drop-calculator/">&rarr; Abrir la Calculadora de Caída de Tensión (FieldAmp)</a> | <a href="/">&rarr; Calculadora 3-en-1</a></p>
+
+    <h2>1. Dos fórmulas correctas (y el error más común)</h2>
+    <p>
+      Al estimar circuitos en corriente alterna (CA) a 60 Hz y 75&deg;C bajo la metodología del <em>National Electrical Code</em> (NEC), el método más preciso utiliza la impedancia efectiva (<code>Ze</code>) del <strong>Capítulo 9, Tabla 9</strong>:
+    </p>
+    <div class="formula-box">
+      Ze = R &times; FP + XL &times; sin(arccos(FP)) [&Omega; / 1,000 pies]<br />
+      Monofásico / CC: VD = (2 &times; I &times; L &times; Ze) / 1,000<br />
+      Trifásico: VD = (&radic;3 &times; I &times; L &times; Ze) / 1,000
+    </div>
+    <p>
+      Donde <code>I</code> es la corriente real de carga (amperios), <code>L</code> es la distancia <strong>de ida</strong> en pies (no ida y vuelta) y <code>FP</code> es el factor de potencia. Si usa el método rápido de constante <code>K</code> (<code>12.9</code> cobre, <code>21.2</code> aluminio a 75&deg;C), el divisor debe ser el área en <strong>Circular Mils (CM)</strong> — nunca <code>1,000</code>. Dividir <code>K</code> por 1,000 exagera la caída <strong>6.53&times;</strong> en calibre 12 AWG y <strong>500&times;</strong> en 500 kcmil.
+    </p>
+
+    <h2>2. Ejemplos reales verificados (Tablas 8 y 9)</h2>
+    <p>
+      Las Notas Informativas del NEC (210.19 y 215.2) recomiendan mantener la caída de tensión en <strong>3% o menos</strong> para un circuito ramal o alimentador individual, y <strong>5% o menos</strong> en conjunto. Todos los valores provienen del motor de cálculo de FieldAmp:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Circuito (1 fase, distancia de ida)</th><th>Calibre</th><th>Material / Tubo</th><th>FP</th><th>Caída (V / %)</th><th>Voltaje final</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>120V, 15A, 100 ft</td><td>12 AWG</td><td>Cobre / EMT</td><td>0.90</td><td>5.49V (4.57%)</td><td>114.51V</td></tr>
+          <tr><td>120V, 15A, 100 ft</td><td><strong>10 AWG</strong></td><td>Cobre / EMT</td><td>0.90</td><td><strong>3.32V (2.77%)</strong></td><td><strong>116.68V</strong></td></tr>
+          <tr><td>120V, 20A, 100 ft</td><td>12 AWG</td><td>Cobre / EMT</td><td>0.90</td><td>7.32V (6.10%)</td><td>112.68V</td></tr>
+          <tr><td>120V, 20A, 100 ft</td><td>10 AWG</td><td>Cobre / EMT</td><td>0.90</td><td>4.43V (3.69%)</td><td>115.57V</td></tr>
+          <tr><td>240V, 30A, 120 ft</td><td>10 AWG</td><td>Cobre / PVC 40</td><td>0.95</td><td>8.32V (3.47%)</td><td>231.68V</td></tr>
+          <tr><td>240V, 30A, 120 ft</td><td><strong>8 AWG</strong></td><td>Cobre / PVC 40</td><td>0.95</td><td><strong>5.45V (2.27%)</strong></td><td><strong>234.55V</strong></td></tr>
+          <tr><td>240V, 48A (EV), 150 ft</td><td><strong>6 AWG</strong></td><td>Cobre / EMT</td><td>0.99</td><td><strong>7.12V (2.96%)</strong></td><td><strong>232.88V</strong></td></tr>
+          <tr><td>240V, 100A (subpanel), 150 ft</td><td><strong>1/0 AWG</strong></td><td>Aluminio / PVC 40</td><td>0.90</td><td><strong>5.98V (2.49%)</strong></td><td><strong>234.02V</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Para el caso de 120V, 15A, 100 ft con 12 AWG cobre, el método aproximado de factor K arroja <strong>5.93V (4.94%)</strong> frente a <strong>5.49V (4.57%)</strong> usando la Tabla 9 en EMT a <code>FP = 0.90</code>.
+    </p>
+
+    <h2>3. No olvide subir el cable de tierra (EGC)</h2>
+    <p>
+      Cada vez que aumenta el calibre de los conductores de fase para reducir la caída de tensión, la sección <strong>NEC 250.122(B)</strong> exige incrementar proporcionalmente (en Circular Mils) el conductor de puesta a tierra de equipos (EGC) y volver a verificar el llenado del tubo conduit. La calculadora 3-en-1 de FieldAmp ejecuta estos pasos en un solo cálculo.
+    </p>
+
+    <h2>4. Glosario rápido NEC (Español / Inglés)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Español</th><th>Inglés (en la calculadora)</th><th>Uso en NEC</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Caída de tensión</td><td>Voltage Drop (VD)</td><td>210.19 / 215.2 (Notas Informativas)</td></tr>
+          <tr><td>Calibre AWG / kcmil</td><td>Wire Size</td><td>Tabla 310.16 / Cap. 9 Tabla 5</td></tr>
+          <tr><td>Factor de potencia</td><td>Power Factor (PF)</td><td>Cap. 9 Tabla 9 (CA 60 Hz)</td></tr>
+          <tr><td>Tierra de equipos</td><td>Equipment Grounding Conductor (EGC)</td><td>Tabla 250.122 / 250.122(B)</td></tr>
+          <tr><td>Ampacidad / Derrateo</td><td>Ampacity / Derating</td><td>310.15(B)(1) y 310.15(C)(1)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Preguntas frecuentes (FAQ)</h2>
+    <h3>¿El límite del 3% es obligatorio por código?</h3>
+    <p>
+      En la mayoría de circuitos ramales y alimentadores generales, el 3% (y 5% total) aparece en Notas Informativas del NEC, por lo que funciona como recomendación de diseño. Sin embargo, bombas contra incendio, especificaciones de proyecto o códigos estatales de energía sí pueden exigir límites estrictos.
+    </p>
+    <h3>¿Debo usar los amperios del breaker o la carga real?</h3>
+    <p>
+      Use la corriente real de operación o carga de diseño, no el breaker sobredimensionado al 125%. Por ejemplo, un cargador EV de 48A lleva breaker de 60A, pero la caída de tensión se calcula a 48A.
+    </p>
+    <h3>¿Dónde puedo ver la tabla completa en inglés para 60A o 12 AWG en EMT?</h3>
+    <p>
+      Consulte nuestra <a href="/guides/voltage-drop-calculator-240v-60-amp/">Guía 240V 60A (en inglés)</a> y la guía en español <a href="/guides/cuantos-cables-12-awg-en-emt-3-4/">&iquest;Cuántos cables 12 AWG caben en tubo EMT 3/4"?</a>.
+    </p>
+
+    <p><strong>Fuentes de referencia:</strong> Metodología NEC 2023 (Capítulo 9 Tablas 8 y 9; Secciones 210.19, 215.2 y 250.122(B)). Ver <a href="/methodology/">Methodology (EN)</a>.</p>
+  </article>
+  <Disclaimer lang="es" />
+</BaseLayout>

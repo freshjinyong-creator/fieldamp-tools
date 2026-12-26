@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  lang="es"
+  title="¿Cuántos Cables 12 AWG THHN Caben en Tubo EMT de 3/4&quot;? (NEC)"
+  description="Respuesta exacta según la regla del 40% del NEC: caben hasta 16 cables 12 AWG THHN/THWN-2 en EMT de 3/4 pulgadas (24 en nipple ≤24&quot;), PVC vs RMC y derrateo térmico."
+  canonicalPath="/guides/cuantos-cables-12-awg-en-emt-3-4/"
+>
+  <article class="prose">
+    <h1>&iquest;Cuántos Cables 12 AWG THHN Caben en Tubo EMT de 3/4"?</h1>
+    <p class="subtitle">Límite físico exacto por área (16 conductores) frente al límite térmico real de derrateo para circuitos de 20 amperios.</p>
+    <p><a href="/conduit-fill-calculator/">&rarr; Verificar combinaciones de calibres en la Calculadora de Llenado</a></p>
+
+    <h2>Respuesta directa: máximo 16 cables (tramo normal)</h2>
+    <p>
+      Bajo la metodología del <strong>NEC Capítulo 9</strong> (Tabla 1: regla del <strong>40%</strong> para 3 o más conductores, Tabla 4 y Tabla 5 para aislamiento concéntrico THHN/THWN-2), en un tubo <strong>EMT de 3/4"</strong> de más de 24 pulgadas caben como máximo <strong>16 cables calibre 12 AWG</strong>:
+    </p>
+    <div class="formula-box">
+      Área interna EMT 3/4" (Tabla 4) = 0.533 in&sup2;<br />
+      Área útil al 40% (Tabla 1) = 0.533 &times; 0.40 = 0.2132 in&sup2;<br />
+      Área de 1 cable 12 AWG THHN/THWN-2 (Tabla 5) = 0.0133 in&sup2;<br />
+      0.2132 &divide; 0.0133 = 16.03 &rarr; <strong>16 conductores máx.</strong> (Anexo C Tabla C.1)
+    </div>
+    <p>
+      Como el decimal es <code>0.03</code> (menor que <code>0.8</code> de la Nota 7 del Capítulo 9), se redondea hacia abajo a <strong>16</strong>. Si el tramo es un <strong>nipple de 24 pulgadas o menos</strong> entre cajas o gabinetes (Nota 4, límite del 60%), caben hasta <strong>24 cables</strong>.
+    </p>
+
+    <h2>1. Comparación en tubo de 3/4": 14, 12 y 10 AWG THHN</h2>
+    <p>
+      El PVC Schedule 40 tiene paredes más gruesas y menor diámetro interno (0.804" frente a 0.824" en EMT), por lo que permite un cable menos en calibre 12 AWG:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Calibre THHN/THWN-2</th><th>Área / cable (in&sup2;)</th><th>3/4" EMT (40%)</th><th>3/4" PVC 40 (40%)</th><th>3/4" RMC (40%)</th><th>3/4" EMT Nipple (60%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>14 AWG</td><td>0.0097</td><td>22*</td><td>21</td><td>22</td><td>33</td></tr>
+          <tr><td><strong>12 AWG</strong></td><td><strong>0.0133</strong></td><td><strong>16</strong></td><td><strong>15</strong></td><td><strong>16</strong></td><td><strong>24</strong></td></tr>
+          <tr><td>10 AWG</td><td>0.0211</td><td>10</td><td>9</td><td>10</td><td>15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      *En 14 AWG, <code>0.2132 &divide; 0.0097 = 21.979</code>; como el decimal es &ge;0.8, la Nota 7 del Capítulo 9 redondea hacia arriba a <strong>22 cables</strong>.
+    </p>
+
+    <h2>2. La trampa del derrateo térmico (Tabla 310.15(C)(1))</h2>
+    <p>
+      Aunque físicamente quepan 16 cables en EMT de 3/4", si todos son conductores portadores de corriente (CCC) en un tramo mayor de 24 pulgadas, el calor acumulado reduce su ampacidad. Partiendo de la columna de <strong>90&deg;C</strong> para 12 AWG cobre THHN (<strong>30A</strong> a 30&deg;C ambiente):
+    </p>
+    <ul>
+      <li><strong>1 a 3 CCC (factor 1.00):</strong> 30.0A (breaker máx. 20A por sección 240.4(D)).</li>
+      <li><strong>4 a 6 CCC (factor 0.80):</strong> 24.0A (sigue apto para breaker de 20A).</li>
+      <li><strong>7 a 9 CCC (factor 0.70):</strong> 21.0A (<strong>máximo práctico para mantener 20A</strong>).</li>
+      <li><strong>10 a 16 CCC (factor 0.50):</strong> <strong>15.0A</strong> — &iexcl;ya <em>no</em> puede protegerse con breakers de 20A (máximo 15A)!</li>
+    </ul>
+
+    <h2>Preguntas frecuentes (FAQ)</h2>
+    <h3>¿El cable de tierra (verde) cuenta dentro de los 16 cables?</h3>
+    <p>
+      Sí para el <strong>llenado físico</strong> del tubo EMT de 3/4". No para el <strong>derrateo térmico</strong>: por ejemplo, 9 conductores activos + 1 cable de tierra suman 10 cables físicos (permitidos en 3/4") y mantienen el factor 0.70 (21.0A).
+    </p>
+    <h3>¿Puedo meter 16 cables 12 AWG para ocho circuitos de 20A?</h3>
+    <p>
+      No. Dieciséis conductores activos activan el factor 0.50 (15.0A por cable). Tendría que limitar los breakers a 15A, subir calibre a 10 AWG o dividir en dos tuberías EMT de 3/4".
+    </p>
+    <h3>¿Dónde consultar todos los calibres (14 AWG a 500 kcmil) o caída de tensión?</h3>
+    <p>
+      Vea nuestra <a href="/guides/3-4-emt-conduit-fill-chart-thhn/">Tabla completa 3/4" EMT (EN)</a>, la <a href="/guides/how-many-12-awg-thhn-in-3-4-emt/">versión ampliada en inglés</a> y nuestra <a href="/guides/calculadora-caida-de-tension-awg/">Calculadora de Caída de Tensión en español</a>.
+    </p>
+
+    <p><strong>Fuentes de referencia:</strong> Metodología NEC 2023 (Capítulo 9 Tablas 1, 4 y 5; Notas 4 y 7; Tabla 310.15(C)(1); Sección 240.4(D); Anexo C Tabla C.1). Ver <a href="/methodology/">Methodology (EN)</a>.</p>
+  </article>
+  <Disclaimer lang="es" />
+</BaseLayout>

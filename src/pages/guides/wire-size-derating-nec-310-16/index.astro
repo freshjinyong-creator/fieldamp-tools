@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="Wire Size Calculator with Derating: NEC 310.16 & 310.15 Guide"
+  description="How to apply NEC Table 310.16, ambient correction (310.15(B)(1)), bundling adjustment (310.15(C)(1)), 110.14(C) terminal caps, and nipple rules with worked examples."
+  canonicalPath="/guides/wire-size-derating-nec-310-16/"
+>
+  <article class="prose">
+    <h1>Wire Size Calculator with Derating: NEC 310.16 &amp; 310.15 Guide</h1>
+    <p class="subtitle">Step-by-step ampacity adjustment using the 90&deg;C starting column, terminal temperature limits, and real attic, rooftop, and multi-circuit conduit examples.</p>
+    <p><a href="/wire-size-calculator/">&rarr; Run custom ambient &amp; bundling derating in the Wire Size Calculator</a></p>
+
+    <h2>The Core Method: Compare Derated 90&deg;C vs. Terminal Cap</h2>
+    <p>
+      Standard THHN/THWN-2 conductors carry a <strong>90&deg;C insulation rating</strong>, yet nearly all residential and commercial breakers, disconnects, and panel lugs are rated <strong>75&deg;C</strong> (or 60&deg;C on older/unmarked equipment 100A or less). Under NEC 110.14(C) and 310.15, calculate two separate ampacities and use the <strong>lower value</strong>:
+    </p>
+    <div class="formula-box">
+      1) Derated Ampacity = Table 310.16 (90&deg;C) &times; Ambient Factor (310.15(B)(1)) &times; CCC Factor (310.15(C)(1))<br />
+      2) Terminal Cap = Unmodified Table 310.16 at lowest equipment terminal rating (60&deg;C or 75&deg;C)<br />
+      Final Usable Ampacity = min(Derated Ampacity, Terminal Cap)
+    </div>
+    <p>
+      Always check Section <strong>240.4(D)</strong> small-conductor breaker limits afterward (14 Cu = 15A, 12 Cu = 20A, 10 Cu = 30A, 12 Al = 15A, 10 Al = 25A).
+    </p>
+
+    <h2>1. Key Correction &amp; Adjustment Factor Tables</h2>
+    <p><strong>Ambient Temperature Correction (Table 310.15(B)(1), 30&deg;C baseline):</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ambient Air (&deg;C)</th><th>Ambient (&deg;F approx.)</th><th>60&deg;C Factor</th><th>75&deg;C Factor</th><th>90&deg;C Factor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>26–30&deg;C</td><td>78–86&deg;F</td><td>1.00</td><td>1.00</td><td>1.00</td></tr>
+          <tr><td>31–35&deg;C</td><td>87–95&deg;F</td><td>0.91</td><td>0.94</td><td>0.96</td></tr>
+          <tr><td>36–40&deg;C</td><td>96–104&deg;F</td><td>0.82</td><td>0.88</td><td>0.91</td></tr>
+          <tr><td>41–45&deg;C</td><td>105–113&deg;F</td><td>0.71</td><td>0.82</td><td>0.87</td></tr>
+          <tr><td>46–50&deg;C</td><td>114–122&deg;F</td><td>0.58</td><td>0.75</td><td>0.82</td></tr>
+          <tr><td>51–55&deg;C</td><td>123–131&deg;F</td><td>0.41</td><td>0.67</td><td>0.76</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Current-Carrying Conductor (CCC) Adjustment (Table 310.15(C)(1), runs &gt;24 in):</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>CCCs in Same Raceway/Bundle</th><th>1–3</th><th>4–6</th><th>7–9</th><th>10–20</th><th>21–30</th><th>31–40</th><th>41+</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Adjustment Factor</td><td>1.00</td><td>0.80</td><td>0.70</td><td>0.50</td><td>0.45</td><td>0.40</td><td>0.35</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Six Engine-Verified Derating Scenarios (THHN/THWN-2, 90&deg;C)</h2>
+    <p>
+      Every row below comes directly from FieldAmp's calculation engine, showing the smallest passing wire size after applying ambient heat, CCC bundling, continuous load (125%), and terminal temperature limits:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Scenario</th><th>Required</th><th>Min Wire</th><th>Derating Math (90&deg;C)</th><th>75&deg;C / Term</th><th>Final &amp; OCPD</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Attic 42&deg;C, 6 CCC, 20A cont.</td><td>25A</td><td>10 AWG Cu</td><td>40 &times; 0.87 &times; 0.80 = 27.84A</td><td>35A (75&deg;C)</td><td>27.84A (25A)</td></tr>
+          <tr><td>Attic 48&deg;C, 4 CCC, 48A EV cont.</td><td>60A</td><td>4 AWG Cu</td><td>95 &times; 0.82 &times; 0.80 = 62.32A</td><td>85A (75&deg;C)</td><td>62.32A (60A)</td></tr>
+          <tr><td>Rooftop 50&deg;C, 8 CCC, 30A non-cont.</td><td>30A</td><td>8 AWG Cu</td><td>55 &times; 0.82 &times; 0.70 = 31.57A</td><td>50A (75&deg;C)</td><td>31.57A (30A)</td></tr>
+          <tr><td>Cool 30&deg;C, 12 CCC, 20A non-cont.</td><td>20A</td><td>10 AWG Cu</td><td>40 &times; 1.00 &times; 0.50 = 20.00A</td><td>35A (75&deg;C)</td><td>20.00A (20A)</td></tr>
+          <tr><td>40&deg;C, 6 CCC, 100A Al non-cont.</td><td>100A</td><td>2/0 AWG Al</td><td>150 &times; 0.91 &times; 0.80 = 109.20A</td><td>135A (75&deg;C)</td><td>109.20A (100A)</td></tr>
+          <tr><td>Nipple &le;24", 48&deg;C, 8 CCC, 48A cont.</td><td>60A</td><td>6 AWG Cu</td><td>75 &times; 0.82 &times; 1.00 = 61.50A</td><td>65A (75&deg;C)</td><td>61.50A (60A)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Look at the <strong>42&deg;C attic, 6 CCC</strong> example: starting mistakenly from the 75&deg;C column (<code>35 &times; 0.82 &times; 0.80 = 22.96A</code>) wrongly rejects 10 AWG copper. Starting from 90&deg;C (<code>27.84A</code>) keeps 10 AWG compliant. Conversely, on a <strong>60&deg;C-terminated 48A EV charger at 30&deg;C</strong>, 90&deg;C THHN carries 95A derated (4 AWG), yet 6 AWG Cu stops at 55A in the 60&deg;C column — forcing <strong>4 AWG Cu (70A at 60&deg;C)</strong>.
+    </p>
+
+    <h2>3. Common Derating Mistakes</h2>
+    <ul>
+      <li><strong>Using the 24" nipple waiver to skip ambient heat:</strong> Chapter 9 Note 4 and 310.15(C)(1)(a) waive the <em>CCC bundling factor</em> for nipples &le;24 inches — they do <strong>not</strong> waive high ambient temperature correction (still <code>0.82</code> at 48&deg;C above).</li>
+      <li><strong>Forgetting rooftop solar heating:</strong> In older editions, conduit close to roofs triggered fixed temperature adders; verify your adopted NEC edition's Section 310.15(B)(2) rooftop adjustment rules with your local AHJ (especially for XHHW-2 vs. THHN exposed to direct sunlight).</li>
+      <li><strong>Ignoring voltage drop after derating:</strong> Passing thermal derating does not check voltage drop. Use our <a href="/">3-in-1 Calculator</a> whenever runs exceed 75–100 ft.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <h3>When does a neutral count as a current-carrying conductor?</h3>
+    <p>
+      On standard 120/240V single-phase 3-wire circuits, a neutral carrying only unbalanced current does not count as a CCC. On 3-phase 4-wire wye feeders serving major nonlinear loads (LED drivers, VFDs, IT racks), or 3-wire circuits derived from 4-wire wye systems (2 hots + neutral), the neutral counts as a CCC.
+    </p>
+    <h3>Does an equipment grounding conductor (EGC) trigger derating?</h3>
+    <p>
+      No. Grounding conductors carry fault current only momentarily and never count toward Table 310.15(C)(1) bundling adjustment — though they <em>do</em> count toward physical conduit fill. See <a href="/guides/how-many-12-awg-thhn-in-3-4-emt/">How Many 12 AWG THHN Fit in 3/4" EMT</a> for a concrete 9 CCC + 1 EGC example.
+    </p>
+    <h3>Why did 48&deg;C attic + 4 CCC fail 6 AWG copper EV wire?</h3>
+    <p>
+      Because <code>75A &times; 0.82 &times; 0.80 = 49.20A</code>, well below the 60A continuous EV requirement. Stepping up to 4 AWG Cu yields <code>62.32A</code>. Check full distance and conduit trade-offs in our <a href="/guides/48a-ev-charger-wire-size-150-ft/">48A EV Charger 150 ft Guide</a>.
+    </p>
+
+    <p><strong>Reference sources:</strong> NEC 2023 methodology (Table 310.16, Table 310.15(B)(1), Table 310.15(C)(1), Section 110.14(C), Section 240.4(D), Chapter 9 Note 4). See <a href="/methodology/">Methodology</a>.</p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

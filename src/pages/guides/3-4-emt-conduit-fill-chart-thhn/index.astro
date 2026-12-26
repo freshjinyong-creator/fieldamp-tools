@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="3/4&quot; EMT Conduit Fill Chart for THHN/THWN-2 (14 AWG–500 kcmil)"
+  description="Complete NEC Chapter 9 THHN/THWN-2 conduit fill chart for 1/2, 3/4, 1, and 1-1/4 inch EMT, 60% nipple limits, PVC40 vs RMC comparison, and Note 7 rounding marks."
+  canonicalPath="/guides/3-4-emt-conduit-fill-chart-thhn/"
+>
+  <article class="prose">
+    <h1>3/4" EMT Conduit Fill Chart for THHN/THWN-2</h1>
+    <p class="subtitle">Engine-calculated maximum counts from 14 AWG to 500 kcmil across 1/2", 3/4", 1", and 1-1/4" EMT — plus 60% nipple fill, PVC Sch 40, and RMC comparisons.</p>
+    <p><a href="/conduit-fill-calculator/">&rarr; Calculate mixed wire bundles in the Conduit Fill Calculator</a></p>
+
+    <h2>1. Complete THHN/THWN-2 Fill Chart (Same-Size Conductors)</h2>
+    <p>
+      All counts follow NEC Chapter 9 Table 1 limits (<strong>53%</strong> for 1 wire, <strong>31%</strong> for 2 wires, <strong>40%</strong> for 3+ wires, or <strong>60%</strong> for nipples &le;24 in per Note 4), Table 4 internal areas, Table 5 concentric THHN/THWN-2 areas, and Note 7 rounding (&ge;0.8 rounds up). Rows marked <strong>*</strong> reflect Note 7 round-ups in 3/4" EMT.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Size (AWG/kcmil)</th>
+            <th>Dia. (in)</th>
+            <th>Area (in&sup2;)</th>
+            <th>1/2" EMT</th>
+            <th><strong>3/4" EMT</strong></th>
+            <th>1" EMT</th>
+            <th>1-1/4" EMT</th>
+            <th>3/4" EMT Nipple (60%)</th>
+            <th>3/4" PVC40</th>
+            <th>3/4" RMC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>14 AWG*</td><td>0.111</td><td>0.0097</td><td>12</td><td><strong>22*</strong></td><td>35</td><td>61</td><td>33</td><td>21</td><td>22</td></tr>
+          <tr><td>12 AWG</td><td>0.130</td><td>0.0133</td><td>9</td><td><strong>16</strong></td><td>26</td><td>45</td><td>24</td><td>15</td><td>16</td></tr>
+          <tr><td>10 AWG</td><td>0.164</td><td>0.0211</td><td>5</td><td><strong>10</strong></td><td>16</td><td>28</td><td>15</td><td>9</td><td>10</td></tr>
+          <tr><td>8 AWG*</td><td>0.216</td><td>0.0366</td><td>3</td><td><strong>6*</strong></td><td>9</td><td>16</td><td>8</td><td>5</td><td>6</td></tr>
+          <tr><td>6 AWG</td><td>0.254</td><td>0.0507</td><td>2</td><td><strong>4</strong></td><td>7</td><td>12</td><td>6</td><td>4</td><td>4</td></tr>
+          <tr><td>4 AWG</td><td>0.324</td><td>0.0824</td><td>1</td><td><strong>2</strong></td><td>4</td><td>7</td><td>4</td><td>2</td><td>2</td></tr>
+          <tr><td>3 AWG</td><td>0.352</td><td>0.0973</td><td>1</td><td><strong>1</strong></td><td>3</td><td>6</td><td>3</td><td>1</td><td>1</td></tr>
+          <tr><td>2 AWG</td><td>0.384</td><td>0.1158</td><td>1</td><td><strong>1</strong></td><td>3</td><td>5</td><td>2</td><td>1</td><td>1</td></tr>
+          <tr><td>1 AWG</td><td>0.446</td><td>0.1562</td><td>1</td><td><strong>1</strong></td><td>1</td><td>4</td><td>2</td><td>1</td><td>1</td></tr>
+          <tr><td>1/0 AWG</td><td>0.486</td><td>0.1855</td><td>1</td><td><strong>1</strong></td><td>1</td><td>3</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>2/0 AWG</td><td>0.532</td><td>0.2223</td><td>0</td><td><strong>1</strong></td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>3/0 AWG</td><td>0.584</td><td>0.2679</td><td>0</td><td><strong>1</strong></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>4/0 AWG</td><td>0.642</td><td>0.3237</td><td>0</td><td><strong>1</strong></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>250 kcmil</td><td>0.711</td><td>0.3970</td><td>0</td><td><strong>0</strong></td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>300 kcmil</td><td>0.766</td><td>0.4608</td><td>0</td><td><strong>0</strong></td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>350 kcmil</td><td>0.817</td><td>0.5242</td><td>0</td><td><strong>0</strong></td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>400 kcmil</td><td>0.864</td><td>0.5863</td><td>0</td><td><strong>0</strong></td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>500 kcmil</td><td>0.949</td><td>0.7073</td><td>0</td><td><strong>0</strong></td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <strong>Why 14 AWG and 8 AWG carry Note 7 stars (*):</strong> In 3/4" EMT (40% area = <code>0.2132 in&sup2;</code>), 14 AWG gives <code>0.2132 &divide; 0.0097 = 21.979</code> (&ge;0.8 remainder &rarr; rounds up to <strong>22</strong>) and 8 AWG gives <code>0.2132 &divide; 0.0366 = 5.825</code> (&ge;0.8 &rarr; rounds up to <strong>6</strong>).
+    </p>
+
+    <h2>2. Understanding the 53% / 31% / 40% Transitions in 3/4" EMT</h2>
+    <p>
+      Standard 3/4" EMT measures <code>0.824 in</code> ID (<code>0.533 in&sup2;</code> total area). Notice how the fill rule switches automatically as wire diameter climbs:
+    </p>
+    <ul>
+      <li><strong>14 AWG through 6 AWG (3+ wires &rarr; 40%):</strong> Allowable area = <code>0.2132 in&sup2;</code>. Watch thermal derating on runs longer than 24 inches — see <a href="/guides/how-many-12-awg-thhn-in-3-4-emt/">12 AWG in 3/4" EMT</a> and <a href="/guides/wire-size-derating-nec-310-16/">NEC 310.16 Derating</a>.</li>
+      <li><strong>4 AWG (2 wires &rarr; 31%):</strong> Raw 40% yields <code>2.587</code> (not &ge;3), so Table 1 drops to <strong>31%</strong> (<code>0.1652 in&sup2;</code>), permitting <strong>2 conductors</strong>.</li>
+      <li><strong>3 AWG through 4/0 AWG (1 wire &rarr; 53%):</strong> Allowable area = <code>0.2825 in&sup2;</code> (note: 4/0 AWG is <code>0.3237 in&sup2;</code> &rarr; <code>0.2825 / 0.3237 = 0.87</code>; Note 7 rounds <code>0.87 &ge; 0.8</code> up to <strong>1 conductor</strong>, check ease of pull!).</li>
+      <li><strong>250 kcmil and larger:</strong> Exceeds standard 53% fill in 3/4" EMT. Only 250 kcmil fits 1 wire inside a &le;24" 60% nipple (<code>0.3198 in&sup2;</code> raw ratio <code>0.806 &rarr; 1</code>).</li>
+    </ul>
+
+    <h2>3. Mixed Bundles &amp; Scope Limits</h2>
+    <p>
+      Never add mixed sizes by averaging this table — Note 7 rounding applies <em>only</em> to identical conductors. For mixed bundles (such as two 6 AWG hots + one 10 AWG ground), sum exact Table 5 areas and verify against strict 40% limit. See our <a href="/guides/conduit-size-for-6-awg-thhn-ev-charger/">6 AWG EV Conduit Size Guide</a> for a worked mixed-bundle example.
+    </p>
+    <p>
+      <strong>Data scope:</strong> FieldAmp models concentric stranded/solid THHN/THWN-2 (Table 5). Compact stranded aluminum (Table 5A), XHHW-2, RHW-2, and USE-2 require separate diameter checks. Reference data only — verify edge-case rounded columns against your printed NFPA NEC edition before pulling.
+    </p>
+
+    <h2>FAQ</h2>
+    <h3>Why does 3/4" EMT allow 22 of 14 AWG while 3/4" PVC Sch 40 allows 21?</h3>
+    <p>
+      PVC Schedule 40 has thicker walls (<code>0.804 in</code> ID, <code>0.508 in&sup2;</code> area) than thin-wall steel EMT (<code>0.824 in</code> ID, <code>0.533 in&sup2;</code>). That slight drop puts 14 AWG just under the 21.8 threshold inside PVC 40, capping capacity at 21.
+    </p>
+    <h3>Does this chart guarantee a legal pull for ampacity?</h3>
+    <p>
+      No. Conduit fill covers physical space only. Pulling more than 3 current-carrying conductors longer than 24 inches triggers Table 310.15(C)(1) derating (80% for 4–6, 70% for 7–9, 50% for 10–20).
+    </p>
+    <h3>Is this chart available in Spanish?</h3>
+    <p>
+      For 12 AWG focus in Spanish, visit <a href="/guides/cuantos-cables-12-awg-en-emt-3-4/">&iquest;Cuántos cables 12 AWG caben en tubo EMT 3/4"?</a>.
+    </p>
+
+    <p><strong>Reference sources:</strong> NEC 2023 methodology (Chapter 9 Tables 1, 4, and 5; Notes 4 and 7; Annex C Table C.1/C.8/C.10 cross-check). See <a href="/methodology/">Methodology</a>.</p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

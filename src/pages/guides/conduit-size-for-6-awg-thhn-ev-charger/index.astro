@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="Conduit Size for 6 AWG THHN EV Charger (3-Wire vs 4-Wire, EMT & PVC)"
+  description="Exact conduit trade sizes for 6 AWG THHN EV charger wiring: why 1/2 inch EMT fails by 0.0009 sq in, 3/4 inch EMT/PVC fill %, 4 AWG upsized runs, and the 3.17 jam ratio."
+  canonicalPath="/guides/conduit-size-for-6-awg-thhn-ev-charger/"
+>
+  <article class="prose">
+    <h1>Conduit Size for 6 AWG THHN EV Charger (3-Wire vs. 4-Wire)</h1>
+    <p class="subtitle">Why 1/2" EMT misses the 40% fill mark by less than one-thousandth of a square inch — and why 3/4" conduit is the baseline for every Level 2 EV run.</p>
+    <p><a href="/conduit-fill-calculator/">&rarr; Test custom EV wire bundles in the Conduit Fill Calculator</a></p>
+
+    <h2>Quick Trade-Size Summary</h2>
+    <p>
+      Almost every hardwired or receptacle-fed 6 AWG copper THHN EV charger installation requires <strong>3/4" conduit</strong> (EMT or PVC Schedule 40). Stepping up to 4 AWG conductors for long driveway runs or derating bumps the run to <strong>1" EMT/PVC</strong> when paired with a conservatively upsized 6 AWG ground.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>EV Bundle (THHN/THWN-2)</th><th>Total Area</th><th>Min EMT (Fill %)</th><th>Min PVC40 (Fill %)</th><th>Min RMC (Fill %)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>3-wire hardwired:</strong> 2&times;6 + 1&times;10 EGC</td><td>0.1225 in&sup2;</td><td><strong>3/4" (23.0%)</strong></td><td><strong>3/4" (24.1%)</strong></td><td>1/2" (39.0%)</td></tr>
+          <tr><td><strong>4-wire (neutral):</strong> 3&times;6 + 1&times;10 EGC</td><td>0.1732 in&sup2;</td><td><strong>3/4" (32.5%)</strong></td><td><strong>3/4" (34.1%)</strong></td><td>3/4" (31.6%)</td></tr>
+          <tr><td><strong>Upsized:</strong> 2&times;4 + 1&times;8 EGC</td><td>0.2014 in&sup2;</td><td>3/4" (37.8%)</td><td>3/4" (39.7%)</td><td>3/4" (36.7%)</td></tr>
+          <tr><td><strong>Upsized*:</strong> 2&times;4 + 1&times;6 EGC</td><td>0.2155 in&sup2;</td><td><strong>1" (24.9%)</strong></td><td><strong>1" (25.9%)</strong></td><td>3/4" (39.3%)</td></tr>
+          <tr><td><strong>Upsized + neutral:</strong> 3&times;4 + 1&times;6 EGC</td><td>0.2979 in&sup2;</td><td>1" (34.5%)</td><td>1" (35.8%)</td><td>1" (33.6%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      *Per NEC Section 250.122(B), upsizing 6 AWG phase wires to 4 AWG for voltage drop requires <code>16,511.5 CM</code> EGC (1.5 CM over 8 AWG Cu), so FieldAmp conservatively specifies 6 AWG Cu EGC.
+    </p>
+
+    <h2>1. Why 1/2" EMT Fails for 3-Wire Hardwired 6 AWG EV Wiring</h2>
+    <p>
+      Hardwired 48A EV chargers do not need a neutral wire — just two 6 AWG THHN hots (<code>0.0507 in&sup2;</code> each) and one 10 AWG copper EGC (<code>0.0211 in&sup2;</code>, required for a 60A breaker under Table 250.122). Adding them up produces a classic inspection surprise:
+    </p>
+    <div class="formula-box">
+      Bundle area = 2 &times; 0.0507 + 0.0211 = 0.1225 in&sup2;<br />
+      1/2" EMT 40% limit = 0.304 &times; 0.40 = 0.1216 in&sup2; &rarr; <strong>FAIL (40.3%, over by 0.0009 in&sup2;)</strong><br />
+      1/2" PVC Sch 40 40% limit = 0.285 &times; 0.40 = 0.1140 in&sup2; &rarr; <strong>FAIL (43.0%)</strong><br />
+      3/4" EMT 40% limit = 0.533 &times; 0.40 = 0.2132 in&sup2; &rarr; <strong>PASS (23.0%)</strong>
+    </div>
+    <p>
+      Only <strong>1/2" RMC</strong> (<code>0.314 &times; 0.40 = 0.1256 in&sup2;</code>) squeaks past at 39.0% fill. Meanwhile, pulling <em>only</em> two 6 AWG THHN conductors with no ground wire (0.1014 in&sup2;) passes 1/2" EMT under Chapter 9 Note 7 rounding (<code>0.09424 / 0.0507 = 1.859 &rarr; 2</code>), relying on the steel EMT itself as the equipment grounding path (NEC 250.118) — though many EV installer manuals and inspectors still prefer pulling a dedicated copper EGC inside 3/4" EMT.
+    </p>
+
+    <h2>2. The Jam Ratio Surprise on Three Identical 6 AWG Conductors</h2>
+    <p>
+      If you pull three identical 6 AWG THHN conductors (outer diameter <code>d = 0.254 in</code>) without a smaller ground mixed in — for instance, using metallic conduit as the EGC with a neutral included — check the <strong>Jam Ratio (D/d)</strong> from Chapter 9 Table 1 Informational Note No. 2. Ratios inside <strong>2.8 to 3.2</strong> risk wedging the center conductor between the outer two during tight bends:
+    </p>
+    <ul>
+      <li><strong>3/4" PVC Sch 40</strong> (<code>ID = 0.804 in</code>): <code>0.804 &divide; 0.254 =</code> <strong>3.17 (WARNING — inside 2.8–3.2 jam zone!)</strong></li>
+      <li><strong>3/4" EMT</strong> (<code>ID = 0.824 in</code>): <code>0.824 &divide; 0.254 =</code> <strong>3.24</strong> (just clear of 3.2)</li>
+      <li><strong>3/4" RMC</strong> (<code>ID = 0.836 in</code>): <code>0.836 &divide; 0.254 =</code> <strong>3.29</strong> (clear)</li>
+      <li><strong>1" PVC Sch 40</strong> (<code>ID = 1.029 in</code>): <code>1.029 &divide; 0.254 =</code> <strong>4.05</strong> (well clear)</li>
+    </ul>
+    <p>
+      For mixed bundles (three 6 AWG + one 10 AWG ground), standard jam ratio math for three equal wires does not strictly apply, and lube plus generous bending radius make 3/4" PVC manageable. On long multi-bend pulls, stepping up to 1" PVC removes both pulling strain and future EV upgrade limits.
+    </p>
+
+    <h2>3. 3-Wire Hardwired vs. 4-Wire Receptacle (NEMA 14-50) Warning</h2>
+    <p>
+      A 4-wire 6 AWG bundle (3&times;6 + 1&times;10 EGC) fits comfortably in <strong>3/4" EMT at 32.5%</strong>, allowing a future neutral without re-piping. Just remember: a standard <strong>NEMA 14-50R receptacle is rated 50A maximum</strong> (40A continuous EV charging) and cannot legally go on a 60A breaker for 48A charging. For full 48A charging, hardwire the charger directly.
+    </p>
+
+    <h2>FAQ</h2>
+    <h3>Can I use 1/2" EMT for 6 AWG EV wiring if the run is a short nipple?</h3>
+    <p>
+      Yes — if the conduit section is <strong>24 inches or less</strong> between boxes or enclosures, Chapter 9 Note 4 raises the fill limit to 60% (<code>0.1824 in&sup2;</code> in 1/2" EMT), easily fitting both 3-wire (0.1225 in&sup2;) and 4-wire (0.1732 in&sup2;) 6 AWG bundles. Note 4 does not apply to longer runs.
+    </p>
+    <h3>Does 3/4" EMT leave room for a second future EV charger?</h3>
+    <p>
+      Not at full 48A each: six 6 AWG THHN wires total <code>0.3042 in&sup2;</code>, which exceeds 3/4" EMT's 0.2132 in&sup2; cap and triggers 0.80 CCC derating (<code>75A &times; 0.80 = 60A</code>). Pull <strong>1" EMT</strong> or run a dedicated second conduit if future dual-EV capacity is likely.
+    </p>
+    <h3>What if I have to use 4 AWG copper because my charger is 150–200 ft away?</h3>
+    <p>
+      Use <strong>1" EMT or 1" PVC Sch 40</strong> when pairing 4 AWG hots with a 6 AWG ground (24.9%–25.9% fill). Check exact voltage drop thresholds in our <a href="/guides/48a-ev-charger-wire-size-150-ft/">48A EV Charger 150 ft Guide</a> and full trade table in the <a href="/guides/3-4-emt-conduit-fill-chart-thhn/">3/4" EMT Conduit Fill Chart</a>.
+    </p>
+
+    <p><strong>Reference sources:</strong> NEC 2023 methodology (Chapter 9 Tables 1, 4, and 5; Notes 4, 7, and Informational Note No. 2; Table 250.122; Section 250.118; Section 250.122(B)). See <a href="/methodology/">Methodology</a>.</p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

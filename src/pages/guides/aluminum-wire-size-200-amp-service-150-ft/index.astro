@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="Aluminum Wire Size for 200 Amp Service at 150 ft (4/0 vs 250 kcmil)"
+  description="Critical NEC distinction for 200A aluminum service at 150 ft: 4/0 AWG Al (dwelling 83% rule) vs 250 kcmil Al (general 310.16), voltage drop, conduit fill, and AL/CU lugs."
+  canonicalPath="/guides/aluminum-wire-size-200-amp-service-150-ft/"
+>
+  <article class="prose">
+    <h1>Aluminum Wire Size for 200 Amp Service at 150 ft</h1>
+    <p class="subtitle">Why 4/0 AWG aluminum passes a single-family 200A dwelling service — but fails a general 200A feeder where 250 kcmil aluminum is required.</p>
+    <p><a href="/voltage-drop-calculator/">&rarr; Check exact 200A service voltage drop in the Voltage Drop Calculator</a></p>
+
+    <h2>Direct Answer: Know Which NEC Ampacity Rule Applies</h2>
+    <p>
+      Choosing aluminum wire for a 200A, 150 ft underground run starts with a critical safety distinction — confusing these two rules causes failed inspections and overheated lugs:
+    </p>
+    <ul>
+      <li><strong>Single-family dwelling main service / feeder carrying the entire load (NEC 310.12, 83% rule):</strong> <code>200A &times; 0.83 = 166A</code> required. <strong>4/0 AWG aluminum</strong> (180A at 75&deg;C) passes ampacity and drops <strong>5.37V (2.24%)</strong> at 166A (or <strong>6.47V / 2.70%</strong> at full 200A) in PVC Schedule 40 over 150 ft (<code>PF = 0.90</code>).</li>
+      <li><strong>General / commercial / non-dwelling 200A feeder (NEC Table 310.16):</strong> The 83% dwelling allowance does <strong>not</strong> apply. 4/0 AWG Al is rated only <strong>180A at 75&deg;C</strong> and fails. Minimum conductor size is <strong>250 kcmil aluminum</strong> (205A at 75&deg;C), which drops <strong>5.66V (2.36%)</strong> at 200A over 150 ft in PVC Schedule 40 (or <strong>6.00V / 2.50%</strong> in steel EMT).</li>
+      <li><strong>Never use 2/0 AWG aluminum for 200A:</strong> 2/0 Al is rated only <strong>135A at 75&deg;C</strong> (and drops 4.07% at 200A, 150 ft). It is undersized under every NEC service rule.</li>
+    </ul>
+
+    <h2>1. 200A Aluminum Comparison at 150 ft (240V 1-Phase, PF = 0.90)</h2>
+    <p>
+      Values below come from FieldAmp's Chapter 9 Table 9 AC impedance and Table 5 concentric THHN/THWN-2 conduit fill engine. Conduit column assumes <strong>3 phase/neutral conductors + 1&times;4 AWG Al EGC</strong> (Table 250.122 baseline for 200A OCPD):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Al Gauge</th><th>75&deg;C / 90&deg;C</th><th>166A PVC40 VD</th><th>200A PVC40 VD</th><th>200A EMT VD</th><th>200A DC (T8)</th><th>3&times;Wire+1&times;4 PVC40</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2/0 AWG</td><td>135A / 150A</td><td>8.10V (3.38%)</td><td>9.76V (4.07%)</td><td>10.05V (4.19%)</td><td>9.54V (3.97%)</td><td>1-1/2" (37.7%)</td></tr>
+          <tr><td>3/0 AWG</td><td>155A / 175A</td><td>6.74V (2.81%)</td><td>8.12V (3.38%)</td><td>8.38V (3.49%)</td><td>7.56V (3.15%)</td><td>2" (26.9%)</td></tr>
+          <tr><td><strong>4/0 AWG</strong></td><td><strong>180A / 205A</strong></td><td><strong>5.37V (2.24%)</strong></td><td>6.47V (2.70%)</td><td>6.73V (2.81%)</td><td>6.00V (2.50%)</td><td><strong>2" (32.0%)</strong></td></tr>
+          <tr><td><strong>250 kcmil</strong></td><td><strong>205A / 230A</strong></td><td>4.70V (1.96%)</td><td><strong>5.66V (2.36%)</strong></td><td><strong>6.00V (2.50%)</strong></td><td>5.08V (2.12%)</td><td><strong>2" (38.7%)</strong></td></tr>
+          <tr><td>300 kcmil</td><td>230A / 260A</td><td>4.07V (1.70%)</td><td>4.91V (2.04%)</td><td>5.22V (2.18%)</td><td>4.24V (1.77%)</td><td>2-1/2" (31.2%)</td></tr>
+          <tr><td>350 kcmil&dagger;</td><td>250A / 280A</td><td>3.60V (1.50%)</td><td>4.34V (1.81%)</td><td>4.71V (1.96%)</td><td>3.63V (1.51%)</td><td>2-1/2" (35.3%)</td></tr>
+          <tr><td>400 kcmil</td><td>270A / 305A</td><td>3.29V (1.37%)</td><td>3.96V (1.65%)</td><td>4.25V (1.77%)</td><td>3.17V (1.32%)</td><td>2-1/2" (39.2%)</td></tr>
+          <tr><td>500 kcmil</td><td>310A / 350A</td><td>2.77V (1.16%)</td><td>3.34V (1.39%)</td><td>3.69V (1.54%)</td><td>2.54V (1.06%)</td><td>3" (30.3%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      &dagger;Note: 350 kcmil Table 9 inductive reactance (<code>XL</code>) in FieldAmp is interpolated pending printed NFPA codebook verification — see <a href="/methodology/">Methodology &amp; Verification Notes</a> before finalizing designs near 350 kcmil. Also note that on 250–500 kcmil aluminum, Table 9 AC impedance adds <strong>+11% to +31%</strong> more drop than simple Table 8 DC resistance because of skin effect and reactance.
+    </p>
+
+    <h2>2. Conduit Sizing, Compact Aluminum &amp; Lug Compatibility</h2>
+    <ul>
+      <li><strong>2" vs. 2-1/2" PVC Sch 40 for 250 kcmil:</strong> Three 250 kcmil plus one 4 AWG concentric THHN conductors hit <strong>38.7% fill</strong> in 2" PVC Sch 40 — legal under 40%, yet stiff to pull across 150 ft with two 90&deg; sweeps. Many electricians install <strong>2-1/2" PVC Sch 40</strong> (26.2%–31.2% class range) for clean pulls and spare headroom.</li>
+      <li><strong>Concentric (Table 5) vs. compact aluminum (Table 5A):</strong> FieldAmp models concentric stranded outer dimensions (Table 5), which is conservative. Utility-grade compact stranded AA-8000 aluminum (XHHW-2 / USE-2) has a smaller diameter — verify manufacturer cut sheets or Annex C Table C.10(A).</li>
+      <li><strong>AL/CU terminals &amp; torque (NEC 110.14):</strong> Both meter base and main panel lugs must be marked <strong>AL7CU or AL9CU</strong> and rated for 250 kcmil (or 4/0 AWG) conductors. Apply UL-listed oxide inhibitor if required by the lug manufacturer, and tighten with a calibrated torque wrench to the exact inch-pound label.</li>
+    </ul>
+
+    <h2>3. Proportional Ground Upsizing Check (Section 250.122(B))</h2>
+    <p>
+      For a 200A feeder using a separate equipment grounding conductor (note: service entrance conductors ahead of the main disconnect bond neutral-to-ground rather than carrying an EGC), Table 250.122 starts at <strong>4 AWG Al</strong> (41,740 CM). If you intentionally upsize a general feeder from 250 kcmil Al to 300 kcmil Al (<code>ratio = 1.20&times;</code>, requiring 50,088 CM), the EGC scales to <strong>3 AWG Al</strong>. Upsizing to 350 kcmil Al (<code>ratio = 1.40&times;</code>, 58,436 CM) scales the EGC to <strong>2 AWG Al</strong>.
+    </p>
+
+    <h2>FAQ</h2>
+    <h3>Wait — why do some supply houses sell "4/0-4/0-2/0" aluminum URD cable for 200A homes?</h3>
+    <p>
+      For single-family residential services complying with NEC 310.12 (83% rule), 4/0 AWG aluminum ungrounded conductors supply 200A residential loads, and the neutral (2/0 AWG) is often reduced when an Article 220 neutral load calculation justifies it. Verify whether your local AHJ accepts reduced neutrals and wet/indoor-rated cable jackets (URD/USE-2 without dual RHH/RHW-2 markings cannot run unprotected indoors!).
+    </p>
+    <h3>Does voltage drop over 150 ft force me past 4/0 AWG aluminum at 200A?</h3>
+    <p>
+      Not for a 3% advisory target: 4/0 Al drops <strong>2.24%</strong> at 166A and <strong>2.70%</strong> at full 200A in PVC Sch 40. Step up to 250 or 300 kcmil only if non-dwelling Table 310.16 requires it, your utility specifies &le;2% service drop, or you want lower I&sup2;R feeder heating.
+    </p>
+    <h3>What if I'm actually sizing a 100A subpanel at 150–200 ft?</h3>
+    <p>
+      Check our <a href="/guides/100-amp-subpanel-wire-size-200-ft/">100A Subpanel 200 ft Guide</a> and <a href="/guides/100a-subpanel-feeder-sizing/">100A Subpanel Overview</a>.
+    </p>
+
+    <p><strong>Reference sources:</strong> NEC 2023 methodology (Section 310.12, Table 310.16, Section 110.14, Table 250.122, Section 250.122(B), Chapter 9 Tables 1, 4, 5, 8, and 9). See <a href="/methodology/">Methodology</a>.</p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

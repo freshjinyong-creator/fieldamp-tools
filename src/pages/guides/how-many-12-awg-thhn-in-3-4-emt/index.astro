@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="How Many 12 AWG THHN Wires Fit in 3/4&quot; EMT Conduit? (NEC 40% Rule)"
+  description="Exact maximum fill for 12 AWG THHN/THWN-2 in 3/4 inch EMT is 16 conductors (40% rule) — plus 60% nipple fill (24), PVC vs RMC limits, and 310.15(C)(1) derating trap."
+  canonicalPath="/guides/how-many-12-awg-thhn-in-3-4-emt/"
+>
+  <article class="prose">
+    <h1>How Many 12 AWG THHN Wires Fit in 3/4" EMT Conduit?</h1>
+    <p class="subtitle">The physical code limit is 16 conductors — not "dozens" — and thermal derating stops 20A circuits far sooner than conduit fill does.</p>
+    <p><a href="/conduit-fill-calculator/">&rarr; Verify any wire mix in the FieldAmp Conduit Fill Calculator</a></p>
+
+    <h2>Direct Answer: 16 Conductors Maximum (Standard Run)</h2>
+    <p>
+      Under NEC Chapter 9 Table 1 (40% maximum fill for three or more conductors), Table 4 (EMT area), and Table 5 (concentric THHN/THWN-2 area), you can place up to <strong>16 conductors of 12 AWG THHN/THWN-2</strong> inside a standard <strong>3/4" EMT</strong> run longer than 24 inches.
+    </p>
+    <div class="formula-box">
+      3/4" EMT total internal area (Table 4) = 0.533 in&sup2;<br />
+      40% allowable fill area (Table 1) = 0.533 &times; 0.40 = 0.2132 in&sup2;<br />
+      One 12 AWG THHN/THWN-2 conductor (Table 5) = 0.0133 in&sup2;<br />
+      0.2132 &divide; 0.0133 = 16.03 &rarr; <strong>16 conductors max</strong>
+    </div>
+    <p>
+      Because the decimal remainder is <code>0.03</code> (well below the Chapter 9 Note 7 round-up threshold of <code>0.8</code>), it rounds down to <strong>16</strong> — matching Annex C Table C.1. If you have a short conduit <strong>nipple 24 inches or less</strong> between enclosures (Chapter 9 Note 4, 60% fill), that limit climbs to <strong>24 conductors</strong> (<code>0.533 &times; 0.60 &divide; 0.0133 = 24.05</code>).
+    </p>
+
+    <h2>1. 12 AWG THHN Fill Comparison: EMT vs. PVC Sch 40 vs. RMC</h2>
+    <p>
+      Nominal trade sizes do not share identical inside diameters. Thicker PVC Schedule 40 walls reduce internal cross-section, dropping 3/4" capacity from 16 wires to 15:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Trade Size</th><th>EMT (40%)</th><th>EMT Nipple (60%)</th><th>PVC Sch 40 (40%)</th><th>RMC (40%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1/2"</td><td>9</td><td>13</td><td>8 (13 nipple*)</td><td>9</td></tr>
+          <tr><td><strong>3/4"</strong></td><td><strong>16</strong></td><td><strong>24</strong></td><td><strong>15</strong></td><td><strong>16</strong></td></tr>
+          <tr><td>1"</td><td>26</td><td>39</td><td>25</td><td>26</td></tr>
+          <tr><td>1-1/4"</td><td>45</td><td>67</td><td>43</td><td>46</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      *In 1/2" PVC Schedule 40 used as a 24" nipple, <code>0.285 &times; 0.60 &divide; 0.0133 = 12.857</code>. Because <code>0.857 &ge; 0.8</code>, Chapter 9 Note 7 rounds the maximum count up to <strong>13 conductors</strong>.
+    </p>
+
+    <h2>2. The Derating Trap: Physical Fill vs. 20A Ampacity</h2>
+    <p>
+      Fitting 16 wires into 3/4" EMT legally passes conduit fill — yet it almost always <strong>fails 20A branch-circuit ampacity</strong> when those wires carry current. Under NEC Table 310.15(C)(1), bundling more than three current-carrying conductors (CCCs) longer than 24 inches applies mandatory adjustment factors starting from 12 AWG copper's 90&deg;C THHN rating (<strong>30A</strong> at 30&deg;C ambient):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>CCCs in 3/4" EMT</th><th>Adjustment Factor</th><th>Derated Ampacity (30&deg;C)</th><th>Max Breaker (240.4(D) cap)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1–3 CCCs</td><td>1.00 (100%)</td><td>30.0A</td><td>20A</td></tr>
+          <tr><td>4–6 CCCs</td><td>0.80 (80%)</td><td>24.0A</td><td>20A</td></tr>
+          <tr><td>7–9 CCCs</td><td>0.70 (70%)</td><td>21.0A</td><td><strong>20A (max practical for 20A circuits)</strong></td></tr>
+          <tr><td>10–16 CCCs (up to 20)</td><td>0.50 (50%)</td><td><strong>15.0A</strong></td><td><strong>15A max</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Notice the sharp cliff at conductor #10: nine CCCs yield <code>21.0A</code>, still clearing a 20A breaker. Adding just <strong>one more CCC</strong> drops every conductor in the pipe to <code>15.0A</code> — forcing 15A breakers (or stepping up to 10 AWG copper). An equipment grounding conductor (EGC) counts toward <strong>conduit fill</strong>, not toward CCC derating, so <strong>9 CCCs + 1 green ground = 10 physical wires</strong> fits cleanly inside 3/4" EMT while keeping all 20A ratings intact.
+    </p>
+
+    <h2>3. Practical Field Notes Before Pulling</h2>
+    <ul>
+      <li><strong>Count spares and travelers honestly:</strong> A 3-way switch traveler set has only one energized traveler at a time under typical wiring, while two-circuit multiwire branch circuits with balanced loads may count differently — always document CCC counts before inspection.</li>
+      <li><strong>High ambient cuts capacity even earlier:</strong> In a 41–45&deg;C attic (<code>0.87</code> factor), 7–9 CCCs drop to <code>30 &times; 0.87 &times; 0.70 = 18.27A</code>, losing 20A eligibility even at 7 conductors.</li>
+      <li><strong>Complete size reference:</strong> Need 14 AWG, 10 AWG, 8 AWG, or up to 500 kcmil? Open our full <a href="/guides/3-4-emt-conduit-fill-chart-thhn/">3/4" EMT Conduit Fill Chart (14 AWG–500 kcmil)</a>.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <h3>Does the green ground wire count toward the 16-wire limit?</h3>
+    <p>
+      Yes. Every insulated conductor and bare grounding conductor occupies cross-sectional area and counts toward the 16-wire physical limit in 3/4" EMT. It does <em>not</em> count as a current-carrying conductor for Table 310.15(C)(1) derating.
+    </p>
+    <h3>Can I pull 16 wires of 12 AWG THHN for eight 20A circuits?</h3>
+    <p>
+      No. Sixteen current-carrying conductors trigger the 0.50 adjustment factor, derating 12 AWG copper THHN from 30A (90&deg;C) to <strong>15.0A</strong> at 30&deg;C ambient. Those circuits would be limited to 15A breakers (or use two separate 3/4" EMT runs with 8 CCCs each).
+    </p>
+    <h3>What about 12 AWG XHHW-2 or stranded vs. solid THHN?</h3>
+    <p>
+      Table 5 gives identical 0.130 in outer diameter (0.0133 in&sup2;) for standard concentric stranded and solid 12 AWG THHN/THWN-2 modeled here. XHHW-2 has thicker insulation and allows fewer conductors — always verify exact jacket type.
+    </p>
+    <h3>¿Prefieres leer esta guía en español?</h3>
+    <p>
+      Consulta nuestra guía completa <a href="/guides/cuantos-cables-12-awg-en-emt-3-4/">&iquest;Cuántos cables 12 AWG caben en tubo EMT 3/4"?</a> con las mismas tablas verificadas del NEC.
+    </p>
+
+    <p><strong>Reference sources:</strong> NEC 2023 methodology (Chapter 9 Tables 1, 4, and 5; Notes 4 and 7; Table 310.15(C)(1); Section 240.4(D); Annex C Table C.1 cross-check). See <a href="/methodology/">Methodology</a> and <a href="/guides/wire-size-derating-nec-310-16/">NEC 310.16 Derating Guide</a>.</p>
+  </article>
+  <Disclaimer />
+</BaseLayout>

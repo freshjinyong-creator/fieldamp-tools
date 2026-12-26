@@ -1,7 +1,22 @@
 ---
 import en from '../i18n/en.json';
+
+interface Props {
+  lang?: 'en' | 'es';
+}
+
+const { lang = 'en' } = Astro.props;
+const label = lang === 'es' ? 'Aviso importante:' : 'Important Notice:';
+const text =
+  lang === 'es'
+    ? 'Solo para referencia y estimaciones de planificación. Verifique siempre el calibre final del conductor, el llenado del tubo conduit, el derrateo de ampacidad, la protección contra sobrecorriente y el cumplimiento del código con un electricista con licencia, la edición aplicable del NEC en su jurisdicción y su Autoridad con Jurisdicción (AHJ) local. FieldAmp es una herramienta independiente de referencia y no está afiliada ni respaldada por la NFPA.'
+    : en.disclaimerLong;
 ---
 
-<aside class="disclaimer-box" role="note" aria-label="Safety and Code Compliance Disclaimer">
-  <strong>Important Notice:</strong> {en.disclaimerLong}
+<aside
+  class="disclaimer-box"
+  role="note"
+  aria-label={lang === 'es' ? 'Aviso de seguridad y cumplimiento del código' : 'Safety and Code Compliance Disclaimer'}
+>
+  <strong>{label}</strong> {text}
 </aside>
